@@ -6,10 +6,11 @@ describe('education and overview answers', () => {
     'What is John studying now, and where?',
     "What's John's education?",
     'Where does John study?',
+    'What did John study, and where?',
     'What are you studying?'
-  ])('answers %s with only the current degree and school', question => {
+  ])('answers %s with the degree, school, and dates from the résumé', question => {
     const answer = getDirectPortfolioAnswer(question);
-    expect(answer).toBe('John is pursuing a Bachelor of Science in Computer Science at the University of the Philippines Cebu.');
+    expect(answer).toBe('John studied for a BS in Mathematics at the University of the Philippines Cebu from September 2022 to June 2026.');
     expect(answer).not.toMatch(/graduated|completed|\n|reach him|gmail/i);
   });
 
@@ -21,14 +22,14 @@ describe('education and overview answers', () => {
     expect(answer!.match(/^- /gm)).toHaveLength(3);
     expect(answer!.trim().split(/\s+/).length).toBeLessThanOrEqual(80);
     expect(answer).toContain('mathematics');
-    expect(answer).toContain('Computer Science at UP Cebu');
-    expect(answer).toContain('**Project stories:** PACU, PriceCraft, HEALTH');
+    expect(answer).toContain('University of the Philippines Cebu');
+    expect(answer).toContain('**Selected projects:** PriceCraft and HEALTH');
     expect(answer!.split('\n').at(-1)).toBe('Reach him at jlescarlan11@gmail.com or [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)');
   });
 
   it.each([
     'Did John graduate in mathematics?',
-    'What did John learn in his Computer Science classes?',
+    'What courses did John take in mathematics?',
     'Tell me about John and his PACU contribution.'
   ])('preserves detailed questions for the model: %s', question => {
     expect(getDirectPortfolioAnswer(question)).toBeUndefined();

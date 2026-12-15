@@ -12,14 +12,14 @@ const organizations = aboutContent.experience
   .map(item => item.company.split(' — ')[0]);
 const organizationList = new Intl.ListFormat('en-US').format(organizations);
 
-export const CHAT_WORK_ANSWER = `John has held roles at ${organizationList}${freelancePlatform ? `, and has done freelance client work through ${freelancePlatform}` : ''}.`;
+export const CHAT_WORK_ANSWER = `John has held roles at ${organizationList}${freelancePlatform ? ` and does freelance client work through ${freelancePlatform}` : ''}.`;
 
 export const CHAT_CONTACT_ANSWER = `Email John at ${contactContent.email} or connect on [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/).`;
 
-export const CHAT_OVERVIEW_ANSWER = `John Lester Escarlan is a full-stack software engineer in Cebu City with a mathematics background. He now studies Computer Science at UP Cebu.
+export const CHAT_OVERVIEW_ANSWER = `John Lester Escarlan is a full-stack software engineer in Cebu City. He studied mathematics at the University of the Philippines Cebu.
 
-- **Work:** Client features and production fixes
-- **Project stories:** PACU, PriceCraft, HEALTH
+- **Work:** Freelance engineering, pharmacy learning software, and production monitoring
+- **Selected projects:** PriceCraft and HEALTH
 - **Focus:** Engineering roles and freelance work
 
 Reach him at ${contactContent.email} or [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)`;

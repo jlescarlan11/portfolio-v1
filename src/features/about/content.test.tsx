@@ -2,11 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { aboutContent } from './content';
 
 const expectedExperienceOrder = [
-  'exp-wg-monitoring-engineer',
-  'exp-freelance-software-engineer',
   'exp-pharmacy-acute-care-software-engineer',
-  'exp-asi-software-engineer-intern',
-  'exp-bayoa-full-stack-intern'
+  'exp-freelance-software-engineer',
+  'exp-wg-monitoring-engineer'
 ];
 
 function getExperienceCopy(): string {
@@ -20,7 +18,7 @@ function getExperienceCopy(): string {
 }
 
 describe('about experience content', () => {
-  it('shows the complete work history in current-first order', () => {
+  it('lists the résumé roles in résumé order', () => {
     expect(aboutContent.experience.map(item => item.id)).toEqual(
       expectedExperienceOrder
     );
@@ -29,10 +27,11 @@ describe('about experience content', () => {
       .filter(item => item.isCurrent)
       .map(item => item.id);
 
-    expect(currentRoleIds).toEqual([
-      'exp-wg-monitoring-engineer',
-      'exp-freelance-software-engineer'
-    ]);
+    expect(currentRoleIds).toEqual(['exp-freelance-software-engineer']);
+    expect(aboutContent.experience.find(item => item.id === 'exp-wg-monitoring-engineer')).toMatchObject({
+      startDate: '2025-06',
+      endDate: '2026-11'
+    });
 
     for (const role of aboutContent.experience.filter(item => item.isCurrent)) {
       expect(role.endDate).toBeNull();
@@ -54,13 +53,13 @@ describe('about experience content', () => {
 
     for (const claim of [
       'five code paths use the same completion check',
-      'the right enrollment and course group',
+      'the correct enrollment and fixed course-group mapping',
       '12+ production issues that blocked client work',
       '15+ manual steps',
       '25+ incidents across eight production services',
       'eight recovery runbooks',
-      'Alliance Software Inc.',
-      'Bayoa Analytics'
+      'cut average triage time by 30%',
+      '51 tests'
     ]) {
       expect(copy).toContain(claim);
     }

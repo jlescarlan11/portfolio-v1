@@ -79,12 +79,12 @@ test('project slugs are unique', () => {
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test('project source order and homepage selection remain stable', () => {
+test('keeps the project catalog and leads featured work with the résumé projects', () => {
   assert.deepEqual(getProjectSlugs(), EXPECTED_PROJECT_SLUGS);
   assert.equal(projects[0].title, 'Rent N Roll');
   assert.deepEqual(
     getHomepageProjects().map(project => project.slug),
-    ['pacu', 'pricecraft', 'health']
+    ['pricecraft', 'health', 'pacu']
   );
 });
 
@@ -466,18 +466,40 @@ test('freelance experience entry has metric-rich bullets from resume', () => {
   );
 });
 
-test('core stack keeps relevant resume-backed product technologies', () => {
+test('the stack includes the technical skills listed on the résumé', () => {
   const all = aboutContent.techCategories.flatMap(c => c.items.map(i => i.label));
   for (const technology of [
     'TypeScript',
+    'JavaScript',
+    'SQL',
+    'Python',
     'React',
     'Next.js',
-    'Flutter',
+    'React Native',
+    'Expo',
+    'Tailwind CSS',
+    'TanStack Query',
     'Node.js',
+    'Express.js',
+    'REST APIs',
     'PostgreSQL',
-    'Vitest'
+    'Supabase',
+    'Prisma',
+    'SQLite',
+    'Vitest',
+    'Git',
+    'GitHub Actions',
+    'CI/CD',
+    'Docker',
+    'Postman',
+    'Tesseract.js',
+    'Gemini API',
+    'PayMongo',
+    'n8n',
+    'OpenAI API',
+    'Groq API'
   ]) {
-    assert.ok(all.includes(technology), `${technology} should be in the core stack`);
+    assert.ok(all.includes(technology), `${technology} should appear on the stack page`);
   }
 });
 

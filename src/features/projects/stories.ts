@@ -10,11 +10,11 @@ export const projectStories: Record<string, { kind: string; preview: string; det
   pricecraft: {
     kind: 'Personal project · Offline pricing app',
     preview: 'I built PriceCraft so small food businesses can turn ingredient costs, labor, and overhead into a selling price. The calculator works offline without an account.',
-    detail: 'If you scan a receipt, you can check the suggested prices before they change your costs.'
+    detail: 'Saved recipes can sync after sign-in. You can also review ingredient prices from a receipt scan before updating your catalog.'
   },
   health: {
     kind: 'Hackathon prototype · Team lead',
     preview: 'I led a five-person team building a health app prototype for Naga City.',
-    detail: 'We put safety checks ahead of AI-assisted assessment and kept selected records available offline.'
+    detail: 'We ran safety checks before Gemini-assisted assessment and used SQLite to keep selected health records available offline.'
   }
 };

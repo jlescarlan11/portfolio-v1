@@ -1,11 +1,12 @@
 import { aboutContent } from '@/features/about/content';
+import { formatMonthYear } from '@/shared/lib/project';
 import {
   CHAT_OVERVIEW_ANSWER,
   CHAT_WORK_ANSWER,
   getDirectContactAnswer
 } from '../content';
 
-const currentEducation = aboutContent.education.find(item => item.isCurrent);
+const [education] = aboutContent.education;
 
 // Only standalone questions receive fixed answers; detailed or mixed requests
 // continue to the model with the full portfolio context.
@@ -38,8 +39,8 @@ export function getDirectPortfolioAnswer(message: string): string | undefined {
 
   const normalized = message.trim().toLowerCase().replace(/’/g, "'")
     .replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
-  if (currentEducation && /^(?:what is john studying(?: now)?(?:,? and where)?|what (?:is|are) (?:he|you) studying|(?:what is|what's) (?:john's|his|your) education|where (?:does john|do you) study)$/.test(normalized)) {
-    return `John is pursuing a ${currentEducation.degree} at the ${currentEducation.school}.`;
+  if (education?.endDate && /^(?:what (?:is john studying(?: now)?|did john study)(?:,? and where)?|what (?:is|are) (?:he|you) studying|(?:what is|what's) (?:john's|his|your) education|where (?:does john|do you|did john) study)$/.test(normalized)) {
+    return `John studied for a ${education.degree} at the ${education.school} from ${formatMonthYear(education.startDate, 'long')} to ${formatMonthYear(education.endDate, 'long')}.`;
   }
   return directAnswers.find(([pattern]) => pattern.test(normalized))?.[1];
 }

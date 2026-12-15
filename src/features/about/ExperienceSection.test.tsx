@@ -10,29 +10,29 @@ afterEach(cleanup);
 describe('Experience disclosure', () => {
   it('links homepage previews to dedicated detail pages', () => {
     render(<ExperienceSection content={aboutContent} />);
-    expect(screen.queryByText('Bachelor of Science in Computer Science')).not.toBeInTheDocument();
+    expect(screen.queryByText('BS in Mathematics')).not.toBeInTheDocument();
     expect(screen.queryByText('Completed')).not.toBeInTheDocument();
-    expect(screen.getByText('Bayoa Analytics')).toBeVisible();
+    expect(screen.getByText("Wind's Gate Philippines")).toBeVisible();
+    expect(screen.getByText('Nov 2026')).toHaveAttribute('datetime', '2026-11');
     expect(screen.getByText('Upwork')).toBeVisible();
     expect(screen.getByRole('link', { name: 'View full experience' })).toHaveAttribute('href', '/experience');
     expect(screen.getByRole('link', { name: 'Tools I use' })).toHaveAttribute('href', '/stack');
     expect(screen.getByRole('link', { name: 'Certifications' })).toHaveAttribute('href', '/certifications');
   });
-  it('preserves all employment and education on the history page', () => {
+  it('renders the résumé work history and education on the experience page', () => {
     render(<HistoryPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Experience' })).toBeVisible();
     const work = within(screen.getByRole('region', { name: 'Work experience' }));
     const education = within(screen.getByRole('region', { name: 'Education' }));
     expect(work.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual([
       'Software Engineer (Contract)',
-      'Software Monitoring Engineer',
-      'Software Engineer Intern',
       'Freelance Software Engineer',
-      'Full-Stack Developer Intern'
+      'Software Monitoring Engineer'
     ]);
     expect(work.getByText(/through Upwork/)).toBeVisible();
-    expect(education.getByRole('heading', { name: 'Mathematics studies', level: 3 })).toBeVisible();
-    expect(education.getByText('Aug 2027')).toHaveAttribute('datetime', '2027-08');
+    expect(education.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual(['BS in Mathematics']);
+    expect(education.getByText('Sep 2022')).toHaveAttribute('datetime', '2022-09');
+    expect(education.getByText('Jun 2026')).toHaveAttribute('datetime', '2026-06');
     for (const item of aboutContent.education) for (const achievement of item.achievements ?? []) expect(education.getByText(achievement)).toBeVisible();
     for (const item of aboutContent.experience) for (const responsibility of item.responsibilities) expect(work.getByText(responsibility)).toBeVisible();
     expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/#experience');

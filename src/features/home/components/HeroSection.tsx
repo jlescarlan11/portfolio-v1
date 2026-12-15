@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
+import { contactContent } from '@/features/contact/content';
 import type { HeroContent } from '@/features/home/content';
 import ProfileImage from './ProfileImage';
 
@@ -35,7 +36,7 @@ export default function HeroSection({
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           {socialLinks.filter(link => ['GitHub', 'LinkedIn'].includes(link.platform)).map(link => <a key={link.platform} href={link.url} target="_blank" rel="noopener noreferrer" className="portfolio-link">{link.platform}<FiArrowUpRight aria-hidden="true" /></a>)}
-          <a href="/John_Lester_Escarlan_Resume.pdf" target="_blank" rel="noopener noreferrer" className="portfolio-link">Résumé<FiArrowUpRight aria-hidden="true" /></a>
+          <a href={contactContent.resumeHref} target="_blank" rel="noopener noreferrer" className="portfolio-link">Résumé<FiArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
       <ProfileImage src={profileImage.src} alt={profileImage.alt} className="hero-portrait" />

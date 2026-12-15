@@ -24,10 +24,14 @@ export default function HomePage(): React.JSX.Element {
             <p>{journeyContent.paragraphs[0]}</p>
             <p id="focus" className="mt-4 scroll-mt-28">{currentFocusContent.intro}</p>
           </div>
-          <div>
-            <p>Mathematics, 2022–2025 <span aria-hidden="true">→</span><span className="sr-only">then</span> Computer Science, 2025–present</p>
-            <p>University of the Philippines Cebu</p>
-          </div>
+          {aboutContent.education.map(({ id, degree, school, startDate, endDate }) => (
+            <div key={id}>
+              <p>{degree}, <time dateTime={startDate}>{startDate.slice(0, 4)}</time>{endDate &&
+                <>–<time dateTime={endDate}>{endDate.slice(0, 4)}</time></>
+              }</p>
+              <p>{school}</p>
+            </div>
+          ))}
         </div>
       </section>
       <ExperienceSection content={aboutContent} />

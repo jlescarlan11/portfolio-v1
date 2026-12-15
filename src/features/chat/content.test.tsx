@@ -29,14 +29,14 @@ describe('buildSystemPrompt', () => {
     const prompt = buildSystemPrompt();
 
     expect(prompt).toContain('role: Project and Technical Lead');
-    expect(prompt).toContain('I started in mathematics');
+    expect(prompt).toContain('I studied mathematics at UP Cebu');
     expect(prompt).toContain('51 passing tests');
     expect(prompt).toContain('University of the Philippines Cebu');
     expect(prompt).toContain('300+ tests — Pricing changes checked');
     expect(prompt).toContain('7 workflows — Jobs split by responsibility');
     expect(prompt).toContain('Validated; disabled by default');
     expect(prompt).toContain(
-      '**Project stories:** PACU, PriceCraft, HEALTH'
+      '**Selected projects:** PriceCraft and HEALTH'
     );
   });
 
@@ -55,7 +55,7 @@ describe('buildSystemPrompt', () => {
       'Software Engineer (Contract) at Pharmacy & Acute Care University — Remote (2026-02–2026-08)'
     );
     expect(prompt).toContain(
-      "Software Monitoring Engineer at Wind's Gate Philippines — Cebu City (2025-06–Present)"
+      "Software Monitoring Engineer at Wind's Gate Philippines — Cebu City (2025-06–2026-11)"
     );
     expect(prompt).toContain(
       'Freelance Software Engineer through Upwork — Remote (2025-01–Present)'
@@ -65,7 +65,7 @@ describe('buildSystemPrompt', () => {
   it('does not treat a past education end date as degree completion', () => {
     const prompt = buildSystemPrompt();
 
-    expect(prompt).toContain('Mathematics studies, University of the Philippines Cebu (2022-09–2025-06)');
+    expect(prompt).toContain('BS in Mathematics, University of the Philippines Cebu (2022-09–2026-06)');
     expect(prompt).toContain('A past end date does not establish that a degree was awarded.');
   });
 

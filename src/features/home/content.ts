@@ -40,9 +40,9 @@ export const heroContent: HeroContent = {
   name: 'John Lester Escarlan',
   role: 'Full-Stack Software Engineer',
   tagline:
-    'I build web apps and like getting the details right, from what you see on screen to what happens when you hit submit.',
+    'I build and maintain web applications with React, TypeScript, Node.js, and PostgreSQL. My work spans client features, production fixes, and release automation.',
   recognition: {
-    label: 'My team was a Health-track semifinalist at the Naga City Mayoral Hackathon.',
+    label: 'I led Team CTRL+H, a Health-track semifinalist at the Naga City Mayoral Hackathon.',
     href: '/projects/health'
   },
   primaryCta: {
@@ -104,7 +104,7 @@ export const impactSnapshotContent: ImpactSnapshotContent = {
 export const journeyContent = {
   title: 'How I got here',
   paragraphs: [
-    'I started in mathematics because I liked figuring out why things work. I switched to computer science to build things people could use.'
+    'I studied mathematics at UP Cebu, where I was a College Scholar and received a DOST Junior Level Science Scholarship. I bring that problem-solving approach to the software I build and maintain.'
   ]
 };
 

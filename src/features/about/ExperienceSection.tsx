@@ -71,14 +71,13 @@ function HistoryRow({
 }
 
 export function ExperienceHistory({ content }: { content: AboutContent }): React.JSX.Element {
-  const work = [...content.experience].sort((a, b) => b.startDate.localeCompare(a.startDate));
   const education = [...content.education].sort((a, b) => b.startDate.localeCompare(a.startDate));
 
   return (
     <div className="space-y-12">
       <section aria-labelledby="work-history-heading">
         <h2 id="work-history-heading" className="h2 mb-5">Work experience</h2>
-        {work.map(({ id, title, company, startDate, endDate, isCurrent, responsibilities }) => (
+        {content.experience.map(({ id, title, company, startDate, endDate, isCurrent, responsibilities }) => (
           <HistoryRow
             key={id}
             title={title}
@@ -194,11 +193,9 @@ export function CertificateCards({ content }: { content: AboutContent }): React.
 }
 
 export default function ExperienceSection({ content }: { content: AboutContent }): React.JSX.Element {
-  const order = ['exp-pharmacy-acute-care-software-engineer', 'exp-freelance-software-engineer', 'exp-wg-monitoring-engineer', 'exp-asi-software-engineer-intern', 'exp-bayoa-full-stack-intern'];
-  const entries = order.flatMap(id => content.experience.filter(item => item.id === id));
   return <section id="experience" className="portfolio-container portfolio-section" aria-labelledby="experience-heading">
     <div className="section-heading"><h2 id="experience-heading" className="h2">Experience</h2><Link className="portfolio-link" href="/experience">View full experience<FiArrowRight aria-hidden="true" /></Link></div>
-    <div>{entries.map(item => <article key={item.id} className="experience-row">
+    <div>{content.experience.map(item => <article key={item.id} className="experience-row">
       <p className="text-muted-foreground"><time dateTime={item.startDate}>{formatMonthYear(item.startDate)}</time> – {item.isCurrent ? 'Present' : <time dateTime={item.endDate!}>{formatMonthYear(item.endDate!)}</time>}</p>
       <h3 className="font-medium">{item.title}</h3>
       <p className="text-muted-foreground experience-company">{item.company.split(' — ')[0]}</p>

@@ -59,7 +59,7 @@ export const aboutContent: AboutContent = {
   eyebrow: 'About',
   title: 'From mathematics to building software.',
   intro:
-    'I started in mathematics and now study Computer Science at the University of the Philippines Cebu. Along the way, I’ve built client features, worked on a pharmacy learning platform, and helped monitor production services.',
+    'I studied mathematics at the University of the Philippines Cebu. My software work has included building client features, fixing production issues on a pharmacy learning platform, and monitoring live services.',
   skillsHeading: 'Core stack',
   skillsIntro: 'I build interfaces with React and TypeScript and use Node.js and PostgreSQL for APIs and data.',
   credentialsHeading: 'Certificates',
@@ -79,18 +79,27 @@ export const aboutContent: AboutContent = {
       ]
     },
     {
-      category: 'Web and mobile',
+      category: 'Languages',
+      items: [
+        { label: 'JavaScript' },
+        { label: 'SQL' },
+        { label: 'Python' }
+      ]
+    },
+    {
+      category: 'Frontend and mobile',
       items: [
         { label: 'Next.js' },
         { label: 'React Native' },
         { label: 'Expo' },
-        { label: 'Flutter' },
-        { label: 'Tailwind CSS' }
+        { label: 'Tailwind CSS' },
+        { label: 'TanStack Query' }
       ]
     },
     {
       category: 'Backend and data',
       items: [
+        { label: 'Express.js' },
         { label: 'REST APIs' },
         { label: 'Supabase' },
         { label: 'Prisma' },
@@ -98,58 +107,56 @@ export const aboutContent: AboutContent = {
       ]
     },
     {
-      category: 'Delivery and automation',
+      category: 'Testing and delivery',
       items: [
         { label: 'Vitest' },
+        { label: 'Git' },
         { label: 'GitHub Actions' },
+        { label: 'CI/CD' },
         { label: 'Docker' },
-        { label: 'Vercel' },
+        { label: 'Postman' }
+      ]
+    },
+    {
+      category: 'Integrations',
+      items: [
+        { label: 'Tesseract.js' },
+        { label: 'Gemini API' },
+        { label: 'PayMongo' },
         { label: 'n8n' },
-        { label: 'Groq API' },
-        { label: 'PayMongo' }
+        { label: 'OpenAI API' },
+        { label: 'Groq API' }
       ]
     }
   ],
 
   education: [
     {
-      id: 'edu-up-cs',
-      degree: 'Bachelor of Science in Computer Science',
-      school: 'University of the Philippines Cebu',
-      achievements: [
-        'University Scholar (consistent academic honor)',
-        'DOST Junior Level Science Scholarship (JLSS) Awardee',
-        'Health-track semifinalist with Team CTRL+H at the 1st Naga City Mayoral Hackathon'
-      ],
-      startDate: '2025-08',
-      endDate: null,
-      isCurrent: true,
-      expectedGraduationDate: '2027-08'
-    },
-    {
       id: 'edu-up-math',
-      degree: 'Mathematics studies',
+      degree: 'BS in Mathematics',
       school: 'University of the Philippines Cebu',
       achievements: [
-        'College Scholar (consistent academic honor)'
+        'College Scholar',
+        'DOST Junior Level Science Scholarship (JLSS) Awardee'
       ],
       startDate: '2022-09',
-      endDate: '2025-06'
+      endDate: '2026-06'
     }
   ],
 
   experience: [
     {
-      id: 'exp-wg-monitoring-engineer',
-      summary: 'I caught and escalated at least 25 incidents across eight production services and wrote eight recovery guides.',
-      title: 'Software Monitoring Engineer',
-      company: "Wind's Gate Philippines — Cebu City",
-      startDate: '2025-06',
-      endDate: null,
-      isCurrent: true,
+      id: 'exp-pharmacy-acute-care-software-engineer',
+      summary: 'I fixed learning progress and exam access, prevented duplicate certificate records, and built a tool to release course content with rollback.',
+      title: 'Software Engineer (Contract)',
+      company: 'Pharmacy & Acute Care University — Remote',
+      startDate: '2026-02',
+      endDate: '2026-08',
       responsibilities: [
-        'I identified and escalated 25+ incidents across eight production services before they reached users.',
-        'I wrote eight recovery runbooks that helped engineers resolve Tier 1 issues without escalation and cut average triage time by 30%.'
+        'I fixed progress above 100%, missing required readings, and incorrect FastTrack status. I made five code paths use the same completion check.',
+        'I made certificate records safe to retry, added a database rule to prevent duplicates, and supported migration and backfill. The change passed 51 tests, including authorization checks.',
+        'I built a tool to release course content from development to production. It checks completeness, takes a snapshot, preserves IDs, applies changes in a transaction, verifies the result, and supports rollback.',
+        'I scoped specialty-review exam lookups to the correct enrollment and fixed course-group mapping so other enrollments couldn’t affect access.'
       ]
     },
     {
@@ -163,45 +170,20 @@ export const aboutContent: AboutContent = {
       responsibilities: [
         'I fixed 12+ production issues that blocked client work, with an average turnaround under 24 hours.',
         'I automated releases, removing 15+ manual steps and saving about four engineering hours a week.',
-        'I delivered three client features with React, TypeScript, and Node.js. I also documented REST APIs, cutting contributor onboarding from one week to two days.'
+        'I delivered three client-facing features with React, TypeScript, and Node.js.',
+        'I documented REST APIs, cutting contributor onboarding from one week to two days.'
       ]
     },
     {
-      id: 'exp-pharmacy-acute-care-software-engineer',
-      summary: 'I fixed course progress and corrected exam access checks so they used the learner’s enrollment.',
-      title: 'Software Engineer (Contract)',
-      company: 'Pharmacy & Acute Care University — Remote',
-      startDate: '2026-02',
-      endDate: '2026-08',
-      responsibilities: [
-        'I fixed course progress bugs and made five code paths use the same completion check.',
-        'I made certificate records safe to retry, added a database rule to prevent duplicates, and supported filling in past records. The change passed 51 tests, including access checks.',
-        'I built a tool to release course content from development to production. It checks for missing content, takes a snapshot, applies changes in a transaction, verifies the result, and supports rollback.',
-        'I fixed exam access so it checks the right enrollment and course group.'
-      ]
-    },
-    {
-      id: 'exp-asi-software-engineer-intern',
-      summary: 'I worked across C# and ASP.NET MVC applications, learning through code reviews and pair programming with senior engineers.',
-      title: 'Software Engineer Intern',
-      company: 'Alliance Software Inc. — Cebu City',
+      id: 'exp-wg-monitoring-engineer',
+      summary: 'I escalated 25+ incidents across eight production services and wrote eight recovery runbooks that cut average triage time by 30%.',
+      title: 'Software Monitoring Engineer',
+      company: "Wind's Gate Philippines — Cebu City",
       startDate: '2025-06',
-      endDate: '2025-07',
+      endDate: '2026-11',
       responsibilities: [
-        'I worked on the frontend and backend of enterprise web applications using C# and ASP.NET MVC.',
-        'I paired with senior engineers, took part in code reviews, and joined the team’s agile meetings.'
-      ]
-    },
-    {
-      id: 'exp-bayoa-full-stack-intern',
-      summary: 'I worked across React interfaces and Node.js APIs, contributing reusable components and database improvements.',
-      title: 'Full-Stack Developer Intern',
-      company: 'Bayoa Analytics — Remote',
-      startDate: '2024-09',
-      endDate: '2024-11',
-      responsibilities: [
-        'I worked on React interfaces and Node.js and Express APIs for analytics workflows.',
-        'I built reusable components with TypeScript and Tailwind CSS and helped improve database and API performance.'
+        'I identified and escalated 25+ incidents across eight production services before they reached users.',
+        'I wrote eight recovery runbooks that helped engineers resolve Tier 1 issues without escalation and cut average triage time by 30%.'
       ]
     }
   ],

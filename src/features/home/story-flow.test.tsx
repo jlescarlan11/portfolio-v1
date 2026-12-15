@@ -21,7 +21,8 @@ describe('Personal portfolio journey', () => {
     }
     expect(screen.queryByText('GitHub graph')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'GitHub Activity' })).not.toBeInTheDocument();
-    expect(screen.getByText(/I started in mathematics/)).toBeVisible();
+    expect(screen.getByText(/I studied mathematics at UP Cebu/)).toBeVisible();
+    expect(screen.getByText(/BS in Mathematics/)).toHaveTextContent('BS in Mathematics, 2022–2026');
     for (const id of ['journey', 'projects', 'focus']) {
       expect(container.querySelectorAll(`#${id}`)).toHaveLength(1);
     }
@@ -30,10 +31,10 @@ describe('Personal portfolio journey', () => {
 
   it('lets visitors open every featured story without relying on the rotated cards', () => {
     render(<HomePage />);
-    expect(screen.getByRole('radio', { name: 'PACU' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'PriceCraft' })).toBeChecked();
     const work = screen.getByRole('region', { name: 'Selected work' });
     expect(within(work).queryByRole('link', { name: /Health-track semifinalist/ })).not.toBeInTheDocument();
-    for (const [title, slug] of [['PACU', 'pacu'], ['PriceCraft', 'pricecraft'], ['HEALTH', 'health']]) {
+    for (const [title, slug] of [['PriceCraft', 'pricecraft'], ['HEALTH', 'health'], ['PACU', 'pacu']]) {
       const option = screen.getByRole('radio', { name: title });
       option.focus();
       fireEvent.click(option);

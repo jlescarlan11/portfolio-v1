@@ -97,8 +97,9 @@ describe('AboutSection progressive enhancement', () => {
       }
     }
 
-    expect(within(experienceRegion).getAllByText('Present')).toHaveLength(2);
+    expect(within(experienceRegion).getAllByText('Present')).toHaveLength(1);
     expect(within(experienceRegion).getByText('Aug 2026')).toBeVisible();
+    expect(within(experienceRegion).getByText('Nov 2026')).toBeVisible();
   });
 
   it('renders the focused client-relevant stack even without bespoke icons', () => {

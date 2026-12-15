@@ -156,7 +156,7 @@ export const projects: ProjectRecord[] = [
     category: 'Civic Health / Offline Mobile App',
     listing: {
       capabilities: ['Mobile App'],
-      homepageRank: 3,
+      homepageRank: 2,
       thumbnail: {
         src: '/project/health-safety-check.png',
         alt:
@@ -166,7 +166,7 @@ export const projects: ProjectRecord[] = [
       }
     },
     description:
-      'A Naga City health app prototype that checks for emergencies before calling Gemini and keeps selected care records available offline. Team CTRL+H was a Health-track semifinalist.',
+      'A civic health mobile prototype for Naga City with symptom assessment, safety checks before Gemini, and offline care records. I led the five-person semifinalist team.',
     logo: '/project/health.svg',
     technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js', 'Prisma', 'PostgreSQL', 'SQLite', 'Gemini API'],
     completedAt: '2026-02',
@@ -294,7 +294,7 @@ export const projects: ProjectRecord[] = [
     category: 'Pricing PWA / Small Business',
     listing: {
       capabilities: ['Web Development', 'PWA'],
-      homepageRank: 2,
+      homepageRank: 1,
       thumbnail: {
         src: '/project/pricecraft-results.png',
         alt:
@@ -304,7 +304,7 @@ export const projects: ProjectRecord[] = [
       }
     },
     description:
-      'A live, installable pricing PWA that helps small food businesses turn recipe costs into selling prices, reuse costs across variants, and update an ingredient catalog from reviewed receipt lines.',
+      'An offline-capable pricing PWA for small food businesses. It calculates break-even and selling prices, shares recipe costs across variants, and updates ingredient prices from reviewed receipt scans.',
     logo: '/project/pricecraft.svg',
     technologies: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Tesseract.js', 'Vitest', 'Vite PWA'],
     completedAt: '2026-05',
@@ -376,7 +376,7 @@ export const projects: ProjectRecord[] = [
           value: '2 strategies',
           label: 'Two ways to set a price',
           context:
-            'The results compare markup and target profit margin, alongside break-even price and profit per unit.'
+            'The results compare markup and target profit margin, alongside break-even price, profit per unit, and batch profit.'
         },
         {
           kind: 'product',
@@ -751,7 +751,7 @@ export const projects: ProjectRecord[] = [
     category: 'Pharmacy Education / Web Platform',
     listing: {
       capabilities: ['WordPress', 'Airtable', 'Web Development'],
-      homepageRank: 1,
+      homepageRank: 3,
       thumbnail: {
         src: '/project/pacu-logo.png',
         alt:
