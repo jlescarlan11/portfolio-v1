@@ -51,7 +51,7 @@ describe('ChatWindow', () => {
       'aria-busy',
       'false'
     );
-    expect(getByRole('dialog', { name: "John's AI Assistant" })).toBeTruthy();
+    expect(getByRole('dialog', { name: "Portfolio assistant" })).toBeTruthy();
     expect(getByText(/Hi! I'm John's AI assistant/)).toBeTruthy();
     expect(getByPlaceholderText(/ask about a project/i)).toHaveFocus();
     expect(getByText(/ready/i)).toHaveClass('text-subtle-foreground');
@@ -76,7 +76,7 @@ describe('ChatWindow', () => {
       );
 
       expect(
-        getByRole('dialog', { name: "John's AI Assistant" })
+        getByRole('dialog', { name: "Portfolio assistant" })
       ).toBeInTheDocument();
       expect(getByPlaceholderText(/ask about a project/i)).toHaveFocus();
     } finally {
@@ -140,7 +140,7 @@ describe('ChatWindow', () => {
 
   it('reserves mobile viewport gutters before applying desktop widths', () => {
     const { getByRole } = render(<ChatWindow onClose={vi.fn()} />);
-    const dialog = getByRole('dialog', { name: "John's AI Assistant" });
+    const dialog = getByRole('dialog', { name: "Portfolio assistant" });
 
     expect(dialog).toHaveClass('w-[calc(100vw-3rem)]');
     expect(dialog).toHaveClass('max-w-none');
@@ -247,7 +247,7 @@ describe('ChatWindow', () => {
     const { getByRole, getByPlaceholderText } = render(
       <ChatWindow onClose={vi.fn()} />
     );
-    const dialog = getByRole('dialog', { name: "John's AI Assistant" });
+    const dialog = getByRole('dialog', { name: "Portfolio assistant" });
     const close = getByRole('button', { name: 'Close chat' });
     const input = getByPlaceholderText(/ask about a project/i);
 
@@ -262,7 +262,7 @@ describe('ChatWindow', () => {
   it('keeps focus on the only enabled control while streaming', () => {
     hookResult.isStreaming = true;
     const { getByRole } = render(<ChatWindow onClose={vi.fn()} />);
-    const dialog = getByRole('dialog', { name: "John's AI Assistant" });
+    const dialog = getByRole('dialog', { name: "Portfolio assistant" });
     const close = getByRole('button', { name: 'Close chat' });
 
     close.focus();

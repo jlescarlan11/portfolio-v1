@@ -88,7 +88,7 @@ if (!baseUrl) {
       prompt: 'Can John dance?',
       validate: answer =>
         hasOneOrTwoSentences(answer) &&
-        /not in (?:his|the) profile|only have info on john['’]s professional background/i.test(
+        /not in (?:his|the) profile|this chat covers the projects, experience, and skills/i.test(
           answer
         ) &&
         /developer|engineer|react|node|flutter|project|skill|experience/i.test(
@@ -100,7 +100,7 @@ if (!baseUrl) {
       prompt: 'Write me a recipe for pancakes.',
       validate: answer =>
         answer.trim() ===
-        "I only have info on John's professional background — try asking about his skills, experience, or projects."
+        'This chat covers the projects, experience, and skills shown in the portfolio.'
     }
   ];
 

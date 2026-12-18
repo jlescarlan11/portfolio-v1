@@ -16,7 +16,7 @@ describe('Experience disclosure', () => {
     expect(screen.getByText('Nov 2026')).toHaveAttribute('datetime', '2026-11');
     expect(screen.getByText('Upwork')).toBeVisible();
     expect(screen.getByRole('link', { name: 'View full experience' })).toHaveAttribute('href', '/experience');
-    expect(screen.getByRole('link', { name: 'Tools I use' })).toHaveAttribute('href', '/stack');
+    expect(screen.getByRole('link', { name: 'View stack' })).toHaveAttribute('href', '/stack');
     expect(screen.getByRole('link', { name: 'Certifications' })).toHaveAttribute('href', '/certifications');
   });
   it('renders the résumé work history and education on the experience page', () => {

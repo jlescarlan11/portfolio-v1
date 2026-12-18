@@ -39,14 +39,14 @@ export interface ImpactSnapshotContent {
 export const heroContent: HeroContent = {
   name: 'John Lester Escarlan',
   role: 'Full-Stack Software Engineer',
-  tagline: 'I build apps that make everyday tasks easier',
+  tagline: 'Building apps that make everyday tasks easier',
   featuredProject: {
     label: 'HEALTH',
-    description: 'a project I led to help people find care',
+    description: 'a prototype to help people find care',
     href: 'https://www.facebook.com/share/1cYfj7dow8/'
   },
   primaryCta: {
-    label: 'See my work',
+    label: 'View projects',
     href: '#work'
   },
   secondaryCta: {
@@ -84,7 +84,7 @@ export const heroContent: HeroContent = {
 
 export const impactSnapshotContent: ImpactSnapshotContent = {
   eyebrow: 'Impact',
-  title: 'A few results from my work.',
+  title: 'Selected results',
   items: [
     {
       metric: '25+ issues caught early',
@@ -102,12 +102,12 @@ export const impactSnapshotContent: ImpactSnapshotContent = {
 };
 
 export const journeyContent = {
-  title: 'How I got here',
+  title: 'Background',
   paragraphs: [
-    'I studied mathematics at UP Cebu, where I was a College Scholar and received a DOST Junior Level Science Scholarship. I bring that problem-solving approach to the software I build and maintain.'
+    'Studied mathematics at UP Cebu as a College Scholar and DOST Junior Level Science Scholarship recipient.'
   ]
 };
 
 export const currentFocusContent = {
-  intro: 'I’m open to engineering roles and freelance projects.'
+  intro: 'Open to engineering roles and freelance projects.'
 };

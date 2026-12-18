@@ -61,12 +61,12 @@ describe('ChatBubble', () => {
 
     fireEvent.click(launcher);
 
-    expect(await screen.findByText("John's AI Assistant")).toBeTruthy();
-    expect(getByRole('dialog', { name: "John's AI Assistant" })).toHaveAttribute(
+    expect(await screen.findByText("Portfolio assistant")).toBeTruthy();
+    expect(getByRole('dialog', { name: "Portfolio assistant" })).toHaveAttribute(
       'id',
       'portfolio-chat-window'
     );
-    expect(getByRole('dialog', { name: "John's AI Assistant" })).toHaveAttribute(
+    expect(getByRole('dialog', { name: "Portfolio assistant" })).toHaveAttribute(
       'aria-modal',
       'true'
     );
@@ -98,7 +98,7 @@ describe('ChatBubble', () => {
     const skipLink = getByRole('link', { name: 'Skip to main content' });
 
     fireEvent.click(getByRole('button', { name: /open ai chat/i }));
-    await screen.findByRole('dialog', { name: "John's AI Assistant" });
+    await screen.findByRole('dialog', { name: "Portfolio assistant" });
 
     expect(background).toHaveAttribute('inert');
     expect(background).toHaveAttribute('aria-hidden', 'true');

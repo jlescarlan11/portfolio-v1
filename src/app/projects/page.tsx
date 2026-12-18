@@ -9,7 +9,7 @@ import { siteConfig } from '@/shared/site/config';
 
 const pageTitle = 'All Projects';
 const pageDescription =
-  'Browse John Lester Escarlan’s complete collection of project stories, from client work to personal products and prototypes.';
+  'Browse client work, personal projects, and prototypes.';
 const pageUrl = `${siteConfig.seo.siteUrl}/projects`;
 
 export const metadata: Metadata = {
@@ -58,15 +58,15 @@ const previews: Partial<Record<string, { workType: string; contribution: string 
   },
   'rent-n-roll': {
     workType: 'Solo pre-launch marketplace',
-    contribution: 'I built the camera rental flow from finding available gear through booking, payment, and return.'
+    contribution: 'Built the camera rental flow from finding available gear through booking, payment, and return.'
   },
   regex2nfa: {
     workType: 'Class project',
-    contribution: 'I redesigned the workspace so students can see how a regular expression turns into a state machine and follow the simulation step by step.'
+    contribution: 'Redesigned the workspace so students can see how a regular expression turns into a state machine and follow the simulation step by step.'
   },
   'job-pipeline': {
     workType: 'Automation',
-    contribution: 'I built a workflow that filters out repeat job listings and drafts applications for me to review and send.'
+    contribution: 'Built a workflow that filters out repeat job listings and drafts applications for manual review and submission.'
   }
 };
 
@@ -83,7 +83,7 @@ export default function ProjectsPage(): React.JSX.Element {
             <Typography variant="caption">{catalogProjects.length} project stories</Typography>
           </div>
           <Typography variant="body-lg" className="mt-4">
-            Client work, side projects, and prototypes. Here’s what I built or helped fix.
+            Client work, side projects, and prototypes.
           </Typography>
         </FadeIn>
 

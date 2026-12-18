@@ -72,7 +72,7 @@ describe('startHostedChat', () => {
       systemPrompt: TEST_SYSTEM_PROMPT
     });
     expect(await stream.iterator.next()).toEqual({
-      value: 'Email John at jlescarlan11@gmail.com or connect on [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/).',
+      value: 'Send an email to jlescarlan11@gmail.com or connect on [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/).',
       done: false
     });
     expect(await stream.iterator.next()).toEqual({ done: true, value: undefined });
@@ -90,11 +90,11 @@ describe('startHostedChat', () => {
   });
 
   it.each([
-    ['Where has John worked?', "John has held roles at Pharmacy & Acute Care University and Wind's Gate Philippines and does freelance client work through Upwork."],
+    ['Where has John worked?', "Work experience includes roles at Pharmacy & Acute Care University and Wind's Gate Philippines, plus freelance client work through Upwork."],
     ['Which projects show mobile development experience?', 'HEALTH demonstrates mobile development with React Native and Expo, including offline care records stored on-device.'],
-    ['What is CamNook?', 'John founded CamNook, a camera rental service for the Canon EOS R50 in Metro Cebu. He built the platform for checking dates, requesting a hold, and uploading a downpayment receipt for approval.'],
+    ['What is CamNook?', 'Founded in Metro Cebu, CamNook is a camera rental service for the Canon EOS R50 with online date checks, booking requests, and receipt uploads.'],
     ['Has Rent N Roll launched, and how many customers does it have?', 'Rent N Roll is pre-launch; customer numbers and adoption have not been verified.'],
-    [" WHERE HAS JOHN WORKED?! ", "John has held roles at Pharmacy & Acute Care University and Wind's Gate Philippines and does freelance client work through Upwork."]
+    [" WHERE HAS JOHN WORKED?! ", "Work experience includes roles at Pharmacy & Acute Care University and Wind's Gate Philippines, plus freelance client work through Upwork."]
   ])('returns a concise, grounded answer to %s after an overview', async (content, answer) => {
     const stream = await startHostedChat({
       messages: [

@@ -29,7 +29,7 @@ describe('buildSystemPrompt', () => {
     const prompt = buildSystemPrompt();
 
     expect(prompt).toContain('role: Project and Technical Lead');
-    expect(prompt).toContain('I studied mathematics at UP Cebu');
+    expect(prompt).toContain('Studied mathematics at UP Cebu');
     expect(prompt).toContain('51 passing tests');
     expect(prompt).toContain('University of the Philippines Cebu');
     expect(prompt).toContain('Time-limited holds — Protection against double-booking');
@@ -82,7 +82,7 @@ describe('buildSystemPrompt', () => {
 
   it('pins the unrelated-request refusal to the verified release copy', () => {
     expect(buildSystemPrompt()).toContain(
-      `"Write me a recipe for pancakes." → I only have info on John's professional background — try asking about his skills, experience, or projects.`
+      `"Write me a recipe for pancakes." → This chat covers the projects, experience, and skills shown in the portfolio.`
     );
   });
 });

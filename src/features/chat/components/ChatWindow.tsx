@@ -131,7 +131,7 @@ export function ChatWindow({ onClose }: ChatWindowProps) {
             id={CHAT_WINDOW_TITLE_ID}
             className="font-sans text-base font-medium tracking-tight text-foreground"
           >
-            John&apos;s AI Assistant
+            Portfolio assistant
           </p>
           <p className="mt-1 font-sans text-base uppercase tracking-[0.12em]">
             {isStreaming ? (

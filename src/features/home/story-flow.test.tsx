@@ -13,7 +13,7 @@ describe('Personal portfolio journey', () => {
     const { container } = render(<HomePage />);
     const main = screen.getByRole('main');
     expect(within(main).getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual([
-      'Selected work', 'How I got here', 'Experience', 'Let’s connect.'
+      'Selected work', 'Background', 'Experience', 'Contact'
     ]);
     expect(siteConfig.navigation.header.map(item => item.name)).toEqual(['About', 'Work', 'Experience', 'Contact']);
     for (const item of siteConfig.navigation.header) {
@@ -21,12 +21,12 @@ describe('Personal portfolio journey', () => {
     }
     expect(screen.queryByText('GitHub graph')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'GitHub Activity' })).not.toBeInTheDocument();
-    expect(screen.getByText(/I studied mathematics at UP Cebu/)).toBeVisible();
+    expect(screen.getByText(/Studied mathematics at UP Cebu/)).toBeVisible();
     expect(screen.getByText(/BS in Mathematics/)).toHaveTextContent('BS in Mathematics, 2022–2026');
     for (const id of ['journey', 'projects', 'focus']) {
       expect(container.querySelectorAll(`#${id}`)).toHaveLength(1);
     }
-    expect(screen.getByText(/I’m open to engineering roles and freelance projects/)).toBeVisible();
+    expect(screen.getByText(/Open to engineering roles and freelance projects/)).toBeVisible();
   });
 
   it('shows all three featured project summaries and links on the homepage', () => {
@@ -36,7 +36,7 @@ describe('Personal portfolio journey', () => {
     for (const [title, slug, detail] of [
       ['CamNook', 'camnook', /renters can request a Canon EOS R50 rental/],
       ['HEALTH', 'health', /figure out where to get care/],
-      ['PACU', 'pacu', /I refactored the backend to reduce duplication/]
+      ['PACU', 'pacu', /Refactored the backend to reduce duplication/]
     ] as const) {
       const card = within(work).getByRole('article', { name: title });
       expect(within(card).getByRole('link', { name: `View ${title}` })).toHaveAttribute('href', `/projects/${slug}`);

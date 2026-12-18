@@ -92,7 +92,7 @@ describe('ProjectPage', () => {
     expect(site).not.toHaveAttribute('aria-describedby');
     const photo = screen.getByRole('img', { name: /Canon EOS R50 camera/ });
     expect(header.compareDocumentPosition(photo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const contribution = screen.getByRole('region', { name: 'My contribution' });
+    const contribution = screen.getByRole('region', { name: 'Contribution' });
     expect(within(contribution).getByText(/booking checklist for holds and downpayments/)).toBeVisible();
   });
 
@@ -109,7 +109,7 @@ describe('ProjectPage', () => {
   it('includes the duplicate and overlap checks in the Job Pipeline contribution', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: 'job-pipeline' }) }));
 
-    const contribution = screen.getByRole('region', { name: 'My contribution' });
+    const contribution = screen.getByRole('region', { name: 'Contribution' });
     expect(within(contribution).getByText(/duplicate listings, expired claims, and overlapping reviews/)).toBeVisible();
   });
 
@@ -121,7 +121,7 @@ describe('ProjectPage', () => {
 
     expect(within(header).getByText('Software Engineer (Contract)')).toBeVisible();
     expect(within(header).getByText('February–August 2026')).toBeVisible();
-    expect(within(header).getByText(/I refactored the backend to reduce duplication/)).toBeVisible();
+    expect(within(header).getByText(/Refactored the backend to reduce duplication/)).toBeVisible();
     expect(within(screen.getByRole('region', { name: 'The problem' })).getByText(/course progress could go past 100%/i)).toBeVisible();
     expect(header.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -129,8 +129,8 @@ describe('ProjectPage', () => {
   it('shows the scope of the PACU fixes and the certificate test result', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: 'pacu' }) }));
 
-    expect(screen.getByText(/I brought repeated backend checks into one place/)).toBeVisible();
-    expect(screen.getByText(/prevented duplicate certificate records.*51 tests, including access checks/)).toBeVisible();
+    expect(screen.getByText(/Repeated backend checks now share one rule/)).toBeVisible();
+    expect(screen.getByText(/Prevented duplicate certificate records.*51 tests, including access checks/)).toBeVisible();
   });
 
   it.each([

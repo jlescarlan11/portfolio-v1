@@ -5,6 +5,7 @@ import type { HeroContent } from '@/features/home/content';
 import ProfileImage from './ProfileImage';
 
 export default function HeroSection({
+  name,
   role,
   tagline,
   featuredProject,
@@ -17,7 +18,7 @@ export default function HeroSection({
     <section id="about" aria-labelledby="hero-heading" className="portfolio-hero portfolio-container">
       <span id="home" className="scroll-mt-28" />
       <div className="hero-copy">
-        <h1 id="hero-heading" className="h1">Hi, I’m John.</h1>
+        <h1 id="hero-heading" className="h1">{name}</h1>
         <p className="hero-intro mt-2 font-medium">{role}</p>
         <p className="hero-intro mt-6 max-w-md text-muted-foreground leading-8">
           {tagline}{', including '}

@@ -414,8 +414,8 @@ export function ProjectNarrativeSections({
     item => item.kind === 'implementation'
   );
   const learningGroups: Array<[string, string[]]> = [
-    ['What I learned', learnings.lessons],
-    ['What I would improve', learnings.improvements],
+    ['Lessons', learnings.lessons],
+    ['Next steps', learnings.improvements],
     ['What remains unvalidated', learnings.unvalidated]
   ];
 

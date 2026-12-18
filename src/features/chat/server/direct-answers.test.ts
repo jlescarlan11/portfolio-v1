@@ -10,7 +10,7 @@ describe('education and overview answers', () => {
     'What are you studying?'
   ])('answers %s with the degree, school, and dates from the résumé', question => {
     const answer = getDirectPortfolioAnswer(question);
-    expect(answer).toBe('John studied for a BS in Mathematics at the University of the Philippines Cebu from September 2022 to June 2026.');
+    expect(answer).toBe('Education includes studies toward a BS in Mathematics at the University of the Philippines Cebu from September 2022 to June 2026.');
     expect(answer).not.toMatch(/graduated|completed|\n|reach him|gmail/i);
   });
 
@@ -24,7 +24,7 @@ describe('education and overview answers', () => {
     expect(answer).toContain('mathematics');
     expect(answer).toContain('University of the Philippines Cebu');
     expect(answer).toContain('**Selected projects:** CamNook and HEALTH');
-    expect(answer!.split('\n').at(-1)).toBe('Reach him at jlescarlan11@gmail.com or [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)');
+    expect(answer!.split('\n').at(-1)).toBe('Get in touch by email at jlescarlan11@gmail.com or on [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)');
   });
 
   it.each([

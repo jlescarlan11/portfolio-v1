@@ -145,9 +145,9 @@ test('project section names the product range without unsupported adoption claim
       'camera rental platform',
       'automata workspace',
       'job-search pipeline',
-      'user problem',
-      'what I owned',
-      'proof'
+      'problems each project addressed',
+      'the contributions',
+      'results'
     ],
     'project section copy'
   );

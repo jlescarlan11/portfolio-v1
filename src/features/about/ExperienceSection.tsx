@@ -168,7 +168,7 @@ export default function ExperienceSection({ content }: { content: AboutContent }
       <p className="experience-details text-muted-foreground">{item.summary}</p>
     </article>)}</div>
     <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-      <Link className="portfolio-link" href="/stack">Tools I use<FiArrowRight aria-hidden="true" /></Link>
+      <Link className="portfolio-link" href="/stack">View stack<FiArrowRight aria-hidden="true" /></Link>
       <span id="certifications"><Link className="portfolio-link" href="/certifications">Certifications<FiArrowRight aria-hidden="true" /></Link></span>
     </div>
   </section>;

@@ -41,12 +41,12 @@ export function resolveBookingUrl(value: string | undefined): string | null {
 
 export const contactContent: ContactContent = {
   eyebrow: 'Contact',
-  title: 'Let’s connect.',
+  title: 'Contact',
   intro:
-    'If you’re hiring for a software engineering role or have a project in mind, I’d like to hear from you.',
+    'For software engineering roles and freelance projects.',
   prompt: 'Employment, freelance, and contract inquiries',
   email: resolveContactEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-  primaryCtaLabel: 'Email me',
+  primaryCtaLabel: 'Send an email',
   resumeLabel: 'View résumé',
   resumeHref: '/John_Lester_Escarlan_Resume.pdf',
   booking: {

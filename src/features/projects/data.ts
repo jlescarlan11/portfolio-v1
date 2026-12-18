@@ -5,7 +5,7 @@ export const projectsSectionContent: ProjectsSectionContent = {
   eyebrow: 'Selected Work',
   title: 'A pharmacy learning platform, rental marketplace, civic health app, camera rental platform, automata workspace, and job-search pipeline.',
   intro:
-    'Read the story behind each user problem: what I owned, the decisions I made, and the proof available from the work.',
+    'Explore the problems each project addressed, the contributions, and the results.',
   ctaLabel: 'Read the story',
 };
 
@@ -34,7 +34,7 @@ export const projects: ProjectRecord[] = [
     },
     caseStudy: {
       summary:
-        'I built this pre-launch camera rental marketplace on my own. I used PayMongo events to keep each booking up to date when a payment or deposit changed.',
+        'A pre-launch camera rental marketplace built as a solo project. PayMongo events keep each booking up to date when a payment or deposit changes.',
       evidence: [
         {
           kind: 'live-product',
@@ -48,8 +48,8 @@ export const projects: ProjectRecord[] = [
         team: 'Solo project',
         status: 'Pre-launch',
         ownership: [
-          'I built the listing, booking, identity verification, and digital contract flows, including how renters and owners confirm handoff and return.',
-          'I added type checks to 24 database queries so mismatched fields could be caught during development.'
+          'Built the listing, booking, identity verification, and digital contract flows, including how renters and owners confirm handoff and return.',
+          'Added type checks to 24 database queries so mismatched fields could be caught during development.'
         ]
       },
       problem: {
@@ -67,7 +67,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I kept the required checks, payment status, and handoff on the same booking so both people could see what came next.',
+          'Kept the required checks, payment status, and handoff in one booking so both sides could see what came next.',
         workflow: [
           'Owners publish equipment with photos, daily pricing, deposit details, and available dates.',
           'Renters choose available gear, complete the supported identity verification and contract steps, and request the booking.',
@@ -76,23 +76,23 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I learned to design around what each person needs to know before the next handoff.'
+          'Each person needs enough information to prepare for the next handoff.'
         ],
         improvements: [
-          'Before launch, I’d walk owners and renters through a full rental, including what happens when a payment fails or plans change.'
+          'Before launch, walk owners and renters through a full rental, including payment failures and changes in plans.'
         ],
         unvalidated: [
-          'I haven’t verified the flow with real rentals or live payments.'
+          'Real rentals and live payments remain unverified.'
         ]
       },
-      outcomeSummary: 'I built the rental flow from browsing through return. It’s still pre-launch, and I haven’t tested it with real rentals or live payments.',
+      outcomeSummary: 'The pre-launch build covers the rental from browsing through return. Real rentals and live payments remain untested.',
       impact: [
         {
           kind: 'implementation',
           value: '24 queries',
           label: 'Database errors caught earlier',
           context:
-            'I added type checks to 24 queries that previously lacked them.'
+            'Added type checks to 24 queries that previously lacked them.'
         },
         {
           kind: 'product',
@@ -108,18 +108,18 @@ export const projects: ProjectRecord[] = [
           constraint:
             'A change to a database field could leave the booking code expecting the old shape.',
           decision:
-            'I moved the queries to typed Supabase RPC calls backed by generated types.',
+            'Moved the queries to typed Supabase RPC calls backed by generated types.',
           rationale:
-            'I wanted errors in the database contract to show up before someone tried to make a booking.',
+            'The type checks flag errors in the database contract during development.',
           validation:
-            'I migrated all 24 untyped database queries I identified.'
+            'Migrated all 24 identified untyped database queries.'
         },
         {
           title: 'Let PayMongo confirm money movement',
           constraint:
             'Starting checkout doesn’t tell the app whether the payment went through.',
           decision:
-            'I updated the booking when PayMongo sent a webhook for a payment or deposit.',
+            'Used PayMongo webhooks to update bookings when a payment or deposit changed.',
           rationale:
             'That way, both sides see a status backed by the provider’s confirmation.'
         }
@@ -164,7 +164,7 @@ export const projects: ProjectRecord[] = [
       }
     },
     description:
-      'A civic health mobile prototype for Naga City with symptom assessment, safety checks before Gemini, and offline care records. I led the five-person semifinalist team.',
+      'A civic health mobile prototype for Naga City with symptom assessment, safety checks before Gemini, and offline care records. Built by a five-person semifinalist team.',
     logo: '/project/health.svg',
     technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js', 'Prisma', 'PostgreSQL', 'SQLite', 'Gemini API'],
     completedAt: '2026-02',
@@ -184,7 +184,7 @@ export const projects: ProjectRecord[] = [
         {
           kind: 'organizer-announcement',
           linkLabel: 'View semifinalist announcement',
-          description: 'MyNaga App’s Facebook announcement lists Team CTRL+H and names me as team lead.'
+          description: 'MyNaga App’s Facebook announcement lists Team CTRL+H and lists the team lead.'
         }
       ],
       roleScope: {
@@ -192,8 +192,8 @@ export const projects: ProjectRecord[] = [
         team: 'Five-person hackathon team',
         status: 'Hackathon semi-finalist; repository archived',
         ownership: [
-          'I led the team across symptom assessment, nearby facility search, medication records, and YAKAP enrollment guidance.',
-          'I designed the emergency checks that run before Gemini and decided which records the app could store offline.'
+          'Led the team’s work on symptom assessment, nearby facility search, medication records, and YAKAP enrollment guidance.',
+          'Designed the emergency checks that run before Gemini and decided which records the app could store offline.'
         ]
       },
       problem: {
@@ -211,7 +211,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I separated the emergency path, the assisted symptom check, and the records someone might need offline.',
+          'Separated the emergency path, the assisted symptom check, and the records someone might need offline.',
         workflow: [
           'Residents answer an immediate-danger and mental-health check before any AI request can run.',
           'Inputs that clear that check can receive Gemini-assisted triage and guidance toward local facilities.',
@@ -220,14 +220,14 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I learned to work out what the app should do in an emergency before deciding where AI might help.',
-          'I’d also define exactly what someone can open offline before promising offline access.'
+          'An emergency response needs to be defined before choosing where AI can help.',
+          'Users need to know which records they can open offline.'
         ],
         improvements: [
-          'I’d ask clinicians and residents to review the guidance and try it under real conditions before using it in a care setting.'
+          'Ask clinicians and residents to review the guidance and try it under real conditions before using it in a care setting.'
         ],
         unvalidated: [
-          'We didn’t measure clinical effectiveness or resident adoption.'
+          'The team did not measure clinical effectiveness or resident adoption.'
         ]
       },
       outcomeSummary: 'The prototype checks for emergencies first and keeps selected health records available offline.',
@@ -254,16 +254,16 @@ export const projects: ProjectRecord[] = [
           constraint:
             'Emergency and mental-health inputs needed a reliable response even if Gemini was unavailable.',
           decision:
-            'I put deterministic checks in front of the Gemini call. A flagged response sends the resident to emergency or crisis guidance.',
+            'Added deterministic checks before the Gemini call. A flagged response sends the resident to emergency or crisis guidance.',
           rationale:
             'The response for those inputs stays the same each time.'
         },
         {
           title: 'Keep a defined record set on the device',
           constraint:
-            'We had to choose which information was useful enough to keep on the device.',
+            'The team had to choose which information was useful enough to keep on the device.',
           decision:
-            'I used SQLite for selected assessments, medication records, and facility data, with synchronization when connectivity returns.',
+            'Used SQLite for selected assessments, medication records, and facility data, with synchronization when connectivity returns.',
           rationale:
             'That kept the supported records accessible during a network outage.'
         }
@@ -299,7 +299,7 @@ export const projects: ProjectRecord[] = [
       }
     },
     description:
-      'I founded CamNook, a Canon EOS R50 camera rental service in Metro Cebu, and built its booking, receipt review, and deposit workflows.',
+      'Founded CamNook, a Canon EOS R50 camera rental service in Metro Cebu, and built its booking, receipt review, and deposit workflows.',
     logo: '',
     technologies: ['TypeScript', 'Next.js', 'Supabase', 'PostgreSQL', 'Resend'],
     completedAt: '2026-10',
@@ -318,8 +318,8 @@ export const projects: ProjectRecord[] = [
         role: 'Founder',
         status: 'Public site',
         ownership: [
-          'I built the booking checklist for holds and downpayments, plus tools for the operator to review receipts, arrange pickups and returns, and refund deposits.',
-          'I added checks to prevent overlapping bookings and set up email reminders.'
+          'Built the booking checklist for holds and downpayments, plus tools for the operator to review receipts, arrange pickups and returns, and refund deposits.',
+          'Added checks to prevent overlapping bookings and set up email reminders.'
         ]
       },
       problem: {
@@ -335,7 +335,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I built a booking checklist that guides renters from a hold request to a 50% downpayment and receipt review. The same rental record tracks the remaining rent and refundable security deposit at pickup, then the inspection and refund at return.',
+          'Built a booking checklist that guides renters from a hold request to a 50% downpayment and receipt review. The same rental record tracks the remaining rent and refundable security deposit at pickup, then the inspection and refund at return.',
         workflow: [
           'The renter checks available dates and requests a hold through the booking checklist.',
           'Once the hold starts, the renter pays a 50% downpayment and uploads the receipt by the deadline. The operator verifies payment and approves the reservation.',
@@ -344,13 +344,13 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I made the quote and hold separate steps so renters could compare dates without blocking the kit for everyone else.'
+          'Separating the quote from the hold lets renters compare dates without blocking the kit for everyone else.'
         ],
         improvements: [
-          'I’d test how easily renters can recover when a hold expires during payment.'
+          'Test how easily renters can recover when a hold expires during payment.'
         ],
         unvalidated: [
-          'I haven’t measured how much time the workflow saves the operator.'
+          'Operator time savings remain unmeasured.'
         ]
       },
       outcomeSummary: 'The operator can handle bookings, payments, and returns in one place.',
@@ -372,13 +372,13 @@ export const projects: ProjectRecord[] = [
         {
           title: 'Reserve availability in PostgreSQL',
           constraint: 'Two people can request the same dates before either sees the other’s hold.',
-          decision: 'I used transaction locks to check availability and write exclusive holds and reschedules.',
+          decision: 'Used transaction locks to check availability and write exclusive holds and reschedules.',
           rationale: 'The database can resolve competing requests against the latest rental state.'
         },
         {
           title: 'Verify funds before updating the ledger',
           constraint: 'An uploaded receipt still needs review.',
-          decision: 'I separated private receipt uploads from verified ledger entries and recorded corrections and refunds explicitly.',
+          decision: 'Separated private receipt uploads from verified ledger entries and recorded corrections and refunds explicitly.',
           rationale: 'The operator can trace how each verified payment was applied to rent or the security deposit.'
         }
       ],
@@ -421,7 +421,7 @@ export const projects: ProjectRecord[] = [
     },
     caseStudy: {
       summary:
-        'I redesigned the workspace around the state machine graph so students could follow an input as it moved through the states. I kept our team’s existing parser and simulator.',
+        'Redesigned the workspace around the state machine graph so students could follow an input as it moved through the states. Kept the team’s existing parser and simulator.',
       evidence: [
         {
           kind: 'live-product',
@@ -439,8 +439,8 @@ export const projects: ProjectRecord[] = [
         team: 'Four-person class project',
         status: 'Live',
         ownership: [
-          'I designed and built the graph-first layout, expression drawer, and simulation controls.',
-          'I kept Thompson construction, epsilon closure, graph manipulation, PNG export, and expressions that can be shared by URL working through the redesign.'
+          'Designed and built the layout around the graph, with an expression drawer and simulation controls.',
+          'Kept Thompson construction, epsilon closure, graph manipulation, PNG export, and shareable expression URLs working through the redesign.'
         ]
       },
       problem: {
@@ -458,7 +458,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I kept the expression at the top of the screen and gave the graph the rest of the space.',
+          'Kept the expression at the top of the screen and gave the graph the rest of the space.',
         workflow: [
           'Choose an example or enter a custom regular expression from the expression drawer, then generate its Thompson NFA.',
           'Pan the full-canvas graph, distinguish start and accept rings, follow dashed epsilon edges, and recenter or export the result.',
@@ -467,14 +467,14 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I learned that students need to see the graph and the current state together, even when they’re working with the controls.',
-          'Rings, dashes, and labels helped me distinguish state and transition types without relying on color.'
+          'Students need to see the graph and the current state together, even when using the controls.',
+          'Rings, dashes, and labels distinguish state and transition types without relying on color.'
         ],
         improvements: [
-          'I’d add playback for the construction itself so students can see what each operator adds to the graph.'
+          'Construction playback could show students what each operator adds to the graph.'
         ],
         unvalidated: [
-          'I haven’t tested the redesign in a classroom study.'
+          'The redesign has yet to be tested in a classroom study.'
         ]
       },
       outcomeSummary: 'Students can edit an expression, run an example, and follow what happens on the graph in the same workspace.',
@@ -500,7 +500,7 @@ export const projects: ProjectRecord[] = [
           constraint:
             'Side panels and toolbars left too little room for the graph, especially on small screens.',
           decision:
-            'I moved the tools into floating controls and drawers.',
+            'Moved the tools into floating controls and drawers.',
           rationale:
             'That made more room to follow long paths and branching transitions.',
           tradeoff:
@@ -511,7 +511,7 @@ export const projects: ProjectRecord[] = [
           constraint:
             'The playback controls made the first run harder to start.',
           decision:
-            'I put one Animate button beside the input and left the speed control close by.',
+            'Placed the Animate button beside the input and kept the speed control close by.',
           rationale:
             'Students can follow each character in the input while the graph shows which states are active.'
         }
@@ -558,7 +558,7 @@ export const projects: ProjectRecord[] = [
     },
     caseStudy: {
       summary:
-        'I built and tested this n8n job search pipeline locally. I made overlapping runs recognize the same listing and kept application drafts for manual review.',
+        'Built and tested this n8n job search pipeline locally. It recognizes duplicate listings across overlapping runs and keeps drafts available for manual review.',
       evidence: [
         {
           kind: 'public-repository',
@@ -571,9 +571,9 @@ export const projects: ProjectRecord[] = [
         team: 'Solo project',
         status: 'Validated; disabled by default',
         ownership: [
-          'I split the work into seven n8n workflows, from finding roles and sending Slack alerts to archiving outcomes and producing recommendations.',
-          'I defined an 89-field job record and wrote a migration that could add fields to the Google Sheet without replacing existing rows.',
-          'I tested how the workflow handles duplicate listings, expired claims, and overlapping reviews.'
+          'Split the work into seven n8n workflows, from finding roles and sending Slack alerts to archiving outcomes and producing recommendations.',
+          'Defined an 89-field job record and wrote a migration that could add fields to the Google Sheet without replacing existing rows.',
+          'Tested duplicate listings, expired claims, and overlapping reviews.'
         ]
       },
       problem: {
@@ -591,7 +591,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I set up a queue for OnlineJobs.ph listings, with fit scores and a draft for the candidate to check.',
+          'Set up a queue for OnlineJobs.ph listings, with fit scores and a draft for the candidate to check.',
         workflow: [
           'Twenty-two evidence-linked searches find listings and compare them with active and archived history using a canonical job identity.',
           'Qualification and opportunity scores prioritize roles before Groq prepares experience-grounded application material and Slack alerts.',
@@ -600,17 +600,17 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I learned to keep rules in one place so a change to the candidate profile doesn’t have to be repeated across workflows.',
-          'I also learned to treat a spreadsheet row number as temporary: someone can move the row while a run is still processing it.'
+          'Shared rules let the candidate profile change in one place across workflows.',
+          'Spreadsheet row numbers are temporary because someone can move a row while a run is still processing it.'
         ],
         improvements: [
-          'I’d verify the external services one by one before turning on scheduled runs.'
+          'Verify each external service before turning on scheduled runs.'
         ],
         unvalidated: [
-          'I haven’t measured how the pipeline performs with live services or whether it improves application outcomes.'
+          'Performance with live services and the effect on application outcomes remain unmeasured.'
         ]
       },
-      outcomeSummary: 'The workflow gathers job listings and prepares drafts for me to review and submit myself. I tested it in simulation with live services turned off.',
+      outcomeSummary: 'The workflow gathers listings and prepares drafts for manual review and submission. It was tested in simulation with live services turned off.',
       impact: [
         {
           kind: 'product',
@@ -631,7 +631,7 @@ export const projects: ProjectRecord[] = [
           value: '147 tests',
           label: 'Full run tested in simulation',
           context:
-            'I ran 147 deterministic tests with live integrations disabled, including a simulation from discovery through archiving.'
+            'Ran 147 deterministic tests with live integrations disabled, including a simulation from discovery through archiving.'
         },
         {
           kind: 'product',
@@ -647,9 +647,9 @@ export const projects: ProjectRecord[] = [
           constraint:
             'Editing the workflow exports by hand could leave the candidate profile or ranking rules out of sync.',
           decision:
-            'I generated the workflow exports and Sheet setup from versioned configuration.',
+            'Generated the workflow exports and Sheet setup from versioned configuration.',
           rationale:
-            'I can review one change to the rules before it reaches the exports.',
+            'Rule changes can be reviewed before they reach the exports.',
           validation:
             'The validation command checks that the exported files still match the checked-in rules.'
         },
@@ -658,7 +658,7 @@ export const projects: ProjectRecord[] = [
           constraint:
             'Two scheduled runs can see the same job, or a retry can finish after a reviewer has changed its status.',
           decision:
-            'I gave each listing one ID across active and archived rows. I used claims and state checks to keep overlapping runs from reprocessing the same job or overwriting a newer decision.',
+            'Gave each listing one ID across active and archived rows. Claims and state checks keep overlapping runs from reprocessing the same job or overwriting a newer decision.',
           rationale:
             'An archive step confirms the new row before removing the original.',
           validation:
@@ -669,7 +669,7 @@ export const projects: ProjectRecord[] = [
           constraint:
             'A generated draft can sound right even when it misstates the candidate’s experience.',
           decision:
-            'I gave Groq the versioned candidate profile as a source for drafts and left review and submission to the candidate.',
+            'Gave Groq the versioned candidate profile as a source for drafts and left review and submission to the candidate.',
           rationale:
             'Past outcomes inform the analytics and recommendations for future reviews.',
           tradeoff:
@@ -708,7 +708,7 @@ export const projects: ProjectRecord[] = [
       }
     },
     description:
-      'My contract work on a pharmacy learning platform: learning-progress fixes, certificate achievement records, and development-to-production content promotion.',
+      'Contract work on a pharmacy learning platform, including learning-progress fixes, certificate achievement records, and development-to-production content promotion.',
     logo: '/project/pacu-logo.png',
     technologies: ['WordPress', 'Airtable', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     completedAt: '2026-08',
@@ -732,8 +732,8 @@ export const projects: ProjectRecord[] = [
         status: 'Live client platform; contract completed',
         duration: 'February–August 2026',
         ownership: [
-          'I worked with the PACU team on study tools, subscription access, and the WordPress and Airtable workflows they used to manage the site.',
-          'I prevented duplicate certificate records and verified the changes with 51 tests, including access checks.'
+          'Worked with the PACU team on study tools, subscription access, and the WordPress and Airtable workflows they used to manage the site.',
+          'Prevented duplicate certificate records and verified the changes with 51 tests, including access checks.'
         ]
       },
       problem: {
@@ -751,7 +751,7 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'I traced where the platform counted a reading or activity as complete.',
+          'Traced where the platform counted a reading or activity as complete.',
         workflow: [
           'Publish course, board-prep, literature, pricing, and resource information through the public WordPress experience.',
           'Support content and operational records in Airtable where the team needs fast, structured updates.',
@@ -761,16 +761,16 @@ export const projects: ProjectRecord[] = [
       },
       learnings: {
         lessons: [
-          'I learned to plan for retries and failed writes before building the first version.'
+          'Planning for retries and failed writes early helps prevent duplicate or incomplete records.'
         ],
         improvements: [
-          'I’d add a test that follows a required reading from completion to the learner’s progress screen.'
+          'Add a test that follows a required reading from completion to the learner’s progress screen.'
         ],
         unvalidated: [
           'Measuring the effect on course completion would take a follow-up with learner data.'
         ]
       },
-      outcomeSummary: 'I brought repeated backend checks into one place and gave the team a way to undo content updates.',
+      outcomeSummary: 'Repeated backend checks now share one rule, and the team can undo content updates.',
       impact: [
         {
           kind: 'implementation',
@@ -795,19 +795,19 @@ export const projects: ProjectRecord[] = [
         {
           title: 'Keep one record per certificate achievement',
           constraint: 'A request to save an achievement could be sent more than once.',
-          decision: 'I made the write safe to retry and added a database rule to prevent duplicate records. I also added support for filling in past achievements.',
+          decision: 'Made the write safe to retry, added a database rule to prevent duplicate records, and supported filling in past achievements.',
           rationale: 'The rule also applies if two requests arrive at the same time.',
           validation: '51 tests passed, including checks on who can access certificate records.'
         },
         {
           title: 'Keep content linked through a release',
           constraint: 'Content had to move from development to production with its IDs and relationships intact.',
-          decision: 'I built a release tool that checks for missing content, saves a snapshot, and verifies the records after writing them.',
+          decision: 'Built a release tool that checks for missing content, saves a snapshot, and verifies the records after writing them.',
           rationale: 'The tool writes the changes together, so a failed write won’t leave half a release in production.'
         }
       ],
       highlights: [
-        'I unified learning-progress completion checks across five code paths and implemented certificate achievement records validated with 51 passing tests.',
+        'Unified learning-progress completion checks across five code paths and implemented certificate achievement records validated with 51 passing tests.',
         'Built and maintained WordPress pages, Airtable-supported operations, and custom React, TypeScript, Node.js, and PostgreSQL features.',
         'Delivered personalized study programs, eBook and reader access, review reminders, subscription entitlements, and admin workflows.',
         'Diagnosed production issues across interfaces, APIs, database schemas, content assets, and access rules, then supported tested rollouts.'

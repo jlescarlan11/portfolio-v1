@@ -59,9 +59,9 @@ export const aboutContent: AboutContent = {
   eyebrow: 'About',
   title: 'From mathematics to building software.',
   intro:
-    'I studied mathematics at the University of the Philippines Cebu. My software work has included building client features, fixing production issues on a pharmacy learning platform, and monitoring live services.',
+    'Studied mathematics at the University of the Philippines Cebu. Experience includes building client features, fixing production issues on a pharmacy learning platform, and monitoring live services.',
   skillsHeading: 'Core stack',
-  skillsIntro: 'I build web and mobile apps and use AI for features like portfolio chat and application drafts I review before sending.',
+  skillsIntro: 'Tools for building web and mobile apps, powering portfolio chat, and drafting applications for manual review.',
   credentialsHeading: 'Certificates',
   credentialsIntro: 'Selected courses and certificates in data science, software development, and project management.',
   experienceHeading: 'Experience',
@@ -153,7 +153,7 @@ export const aboutContent: AboutContent = {
   experience: [
     {
       id: 'exp-pharmacy-acute-care-software-engineer',
-      summary: 'I fixed learning progress and exam access, prevented duplicate certificate records, and built a tool to release course content with rollback.',
+      summary: 'Fixed learning progress and exam access, prevented duplicate certificate records, and built a tool that lets the team undo course updates.',
       title: 'Software Engineer (Contract)',
       company: 'Pharmacy & Acute Care University — Remote',
       startDate: '2026-02',
@@ -167,7 +167,7 @@ export const aboutContent: AboutContent = {
     },
     {
       id: 'exp-freelance-software-engineer',
-      summary: 'I fixed at least a dozen issues that blocked client work and automated release steps, saving about four engineering hours a week.',
+      summary: 'Fixed at least a dozen issues that blocked client work and automated release steps, saving about four engineering hours a week.',
       title: 'Freelance Software Engineer',
       company: 'Upwork — Remote',
       startDate: '2025-01',
@@ -182,7 +182,7 @@ export const aboutContent: AboutContent = {
     },
     {
       id: 'exp-wg-monitoring-engineer',
-      summary: 'I escalated 25+ incidents across eight production services and wrote eight recovery runbooks that cut average triage time by 30%.',
+      summary: 'Escalated 25+ incidents across eight production services and wrote eight recovery runbooks that cut average triage time by 30%.',
       title: 'Software Monitoring Engineer',
       company: "Wind's Gate Philippines — Cebu City",
       startDate: '2025-06',

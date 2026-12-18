@@ -25,11 +25,11 @@ afterEach(() => {
 });
 
 describe('ContactSection', () => {
-  it('invites role and project inquiries in the first person', () => {
+  it('invites role and project inquiries', () => {
     const { container } = render(<ContactSection content={contactContent} />);
 
     expect(
-      screen.getByText(/if you’re hiring for a software engineering role or have a project in mind, i’d like to hear from you/i)
+      screen.getByText(/For software engineering roles and freelance projects/i)
     ).toBeVisible();
     expect(container.innerHTML).not.toMatch(/animate-ping|available now|timezone/i);
   });
@@ -68,7 +68,7 @@ describe('ContactSection', () => {
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/choose a time|introductory call/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Email me' })
+      screen.getByRole('link', { name: 'Send an email' })
     ).toHaveAttribute('href', `mailto:${content.email}`);
     expect(screen.getByText(content.email)).toBeVisible();
   });

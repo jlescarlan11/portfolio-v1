@@ -68,7 +68,7 @@ export const siteConfig = {
     siteTitle: 'John Lester Escarlan | Full-Stack Software Engineer',
     titleTemplateName: 'John Lester Escarlan',
     description:
-      'I’m John Lester Escarlan, a full-stack software engineer in Cebu City. See how I build web apps, fix problems in live software, and work with teams.',
+      'Full-stack software engineering portfolio from Cebu City, featuring web apps and production fixes.',
     siteName: 'John Lester Escarlan',
     siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
     locale: 'en_US',

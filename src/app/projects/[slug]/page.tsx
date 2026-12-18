@@ -168,7 +168,7 @@ export default async function ProjectPage({
         </section>
 
         <section aria-labelledby="contribution-heading" className="mb-14 space-y-5">
-          <h2 id="contribution-heading" className="h2">My contribution</h2>
+          <h2 id="contribution-heading" className="h2">Contribution</h2>
           <div className="space-y-4 text-muted-foreground">
             {roleScope.ownership.map(item => <p key={item}>{item}</p>)}
           </div>

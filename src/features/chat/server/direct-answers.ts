@@ -25,7 +25,7 @@ const directAnswers: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   [
     /^(?:what is|what's|tell me about) camnook$/,
-    'John founded CamNook, a camera rental service for the Canon EOS R50 in Metro Cebu. He built the platform for checking dates, requesting a hold, and uploading a downpayment receipt for approval.'
+    'Founded in Metro Cebu, CamNook is a camera rental service for the Canon EOS R50 with online date checks, booking requests, and receipt uploads.'
   ],
   [
     /^(?:has rent n roll launched(?:,? and how many customers does it have)?|how many (?:customers|users) does rent n roll have|is rent n roll (?:live|launched)|what is rent n roll's launch status)$/,
@@ -40,7 +40,7 @@ export function getDirectPortfolioAnswer(message: string): string | undefined {
   const normalized = message.trim().toLowerCase().replace(/’/g, "'")
     .replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
   if (education?.endDate && /^(?:what (?:is john studying(?: now)?|did john study)(?:,? and where)?|what (?:is|are) (?:he|you) studying|(?:what is|what's) (?:john's|his|your) education|where (?:does john|do you|did john) study)$/.test(normalized)) {
-    return `John studied for a ${education.degree} at the ${education.school} from ${formatMonthYear(education.startDate, 'long')} to ${formatMonthYear(education.endDate, 'long')}.`;
+    return `Education includes studies toward a ${education.degree} at the ${education.school} from ${formatMonthYear(education.startDate, 'long')} to ${formatMonthYear(education.endDate, 'long')}.`;
   }
   return directAnswers.find(([pattern]) => pattern.test(normalized))?.[1];
 }
