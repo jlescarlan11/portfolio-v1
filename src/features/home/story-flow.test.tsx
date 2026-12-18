@@ -1,5 +1,5 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './HomePage';
 import { siteConfig } from '@/shared/site/config';
@@ -29,20 +29,18 @@ describe('Personal portfolio journey', () => {
     expect(screen.getByText(/I’m open to engineering roles and freelance projects/)).toBeVisible();
   });
 
-  it('lets visitors open every featured story without relying on the rotated cards', () => {
+  it('shows all three featured project summaries and links on the homepage', () => {
     render(<HomePage />);
-    expect(screen.getByRole('radio', { name: 'PriceCraft' })).toBeChecked();
     const work = screen.getByRole('region', { name: 'Selected work' });
     expect(within(work).queryByRole('link', { name: /Health-track semifinalist/ })).not.toBeInTheDocument();
-    for (const [title, slug] of [['PriceCraft', 'pricecraft'], ['HEALTH', 'health'], ['PACU', 'pacu']]) {
-      const option = screen.getByRole('radio', { name: title });
-      option.focus();
-      fireEvent.click(option);
-      const caseStudy = screen.getByRole('link', { name: `Read the ${title} case study` });
-      expect(caseStudy).toHaveAttribute('href', `/projects/${slug}`);
-      expect(option.compareDocumentPosition(caseStudy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(option).toBeChecked();
-      expect(option).toHaveFocus();
+    for (const [title, slug, detail] of [
+      ['CamNook', 'camnook', /renters can request a Canon EOS R50 rental/],
+      ['HEALTH', 'health', /figure out where to get care/],
+      ['PACU', 'pacu', /I refactored the backend to reduce duplication/]
+    ] as const) {
+      const card = within(work).getByRole('article', { name: title });
+      expect(within(card).getByRole('link', { name: `View ${title}` })).toHaveAttribute('href', `/projects/${slug}`);
+      expect(within(card).getByText(detail)).toBeVisible();
     }
   });
 });

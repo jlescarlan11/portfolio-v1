@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -9,6 +8,7 @@ import {
 } from '@/features/projects';
 import { isRenderableExternalUrl } from '@/shared/lib/project';
 import { NewTabNotice } from '@/shared/components/NewTabNotice';
+import { ProjectHero } from '@/features/projects/components/ProjectHero';
 import type { ProjectHeroVisual } from '@/features/projects/types';
 import { FadeIn } from '@/shared/components/FadeIn';
 import { Typography } from '@/shared/components/Typography';
@@ -17,19 +17,6 @@ import { SURFACE } from '@/shared/styles/shared';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
-}
-
-interface ProjectHeroProps {
-  visual?: ProjectHeroVisual;
-  fallbackSrc: string;
-  title: string;
-}
-
-interface NextProjectCardProps {
-  category: string;
-  slug: string;
-  summary: string;
-  title: string;
 }
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
@@ -72,125 +59,6 @@ export async function generateMetadata({
   };
 }
 
-export function ProjectHero({ visual, fallbackSrc, title }: ProjectHeroProps) {
-  if (visual) {
-    return (
-      <figure className={`border ${SURFACE.hairline} bg-surface-muted`}>
-        <div className="relative aspect-video w-full overflow-hidden">
-          <Image
-            src={visual.src}
-            alt={visual.alt}
-            fill
-            sizes="(max-width: 768px) calc(100vw - 2.5rem), 1152px"
-            className="object-cover transition-transform duration-700 hover:scale-[1.02]"
-            priority
-          />
-        </div>
-        <Typography
-          variant="body-sm"
-          as="figcaption"
-          className="border-t border-surface px-4 py-3 leading-relaxed text-muted-foreground"
-        >
-          {visual.caption}
-        </Typography>
-      </figure>
-    );
-  }
-
-  if (fallbackSrc) {
-    return (
-      <div
-        className={`relative flex aspect-video w-full items-center justify-center overflow-hidden border ${SURFACE.hairline} bg-surface-tint`}
-      >
-        <div
-          className="surface-grid-mask absolute inset-0 opacity-50"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 flex items-center justify-center px-12 py-16">
-          <Image
-            src={fallbackSrc}
-            alt={`${title} logo`}
-            width={280}
-            height={140}
-            className="max-h-28 w-auto object-contain opacity-80"
-            priority
-          />
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      role="img"
-      aria-label={`${title} preview unavailable`}
-      className={`relative flex aspect-video w-full items-center justify-center overflow-hidden border ${SURFACE.hairline} bg-surface-tint`}
-    >
-      <div
-        className="surface-grid-mask absolute inset-0 opacity-50"
-        aria-hidden="true"
-      />
-      <span
-        aria-hidden="true"
-        className="relative z-10 select-none font-medium leading-none tracking-tighter text-foreground/[0.06]"
-      >
-        {title}
-      </span>
-    </div>
-  );
-}
-
-function NextProjectCard({
-  category,
-  slug,
-  summary,
-  title
-}: NextProjectCardProps) {
-  return (
-    <Link
-      href={`/projects/${slug}`}
-      className={`group block border ${SURFACE.hairline} bg-surface-muted p-6 transition-colors hover:bg-surface-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:p-8`}
-    >
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <Typography
-          variant="caption"
-          as="span"
-          className="text-base font-medium uppercase tracking-[0.12em] text-subtle-foreground"
-        >
-          Next project
-        </Typography>
-        <span
-          aria-hidden="true"
-          className="text-base text-muted-foreground transition-transform duration-200 group-hover:translate-x-1"
-        >
-          →
-        </span>
-      </div>
-      <Typography
-        variant="caption"
-        as="span"
-        className="text-base uppercase tracking-[0.1em] text-subtle-foreground"
-      >
-        {category}
-      </Typography>
-      <Typography
-        variant="h2"
-        as="span"
-        className="mt-2 block font-medium text-foreground"
-      >
-        {title}
-      </Typography>
-      <Typography
-        variant="body"
-        as="span"
-        className="mt-3 block max-w-2xl leading-relaxed text-muted-foreground"
-      >
-        {summary}
-      </Typography>
-    </Link>
-  );
-}
-
 export default async function ProjectPage({
   params
 }: ProjectPageProps): Promise<React.JSX.Element> {
@@ -211,18 +79,18 @@ export default async function ProjectPage({
   ].flatMap(({ kind, url, defaultLabel }) => {
     if (!isRenderableExternalUrl(url)) return [];
     const item = evidence.find(item => item.kind === kind);
-    return [{ url, label: item?.linkLabel ?? defaultLabel, description: item?.description, id: `${kind}-description` }];
+    return [{ kind, url, label: item?.linkLabel ?? defaultLabel }];
   });
 
   return (
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-surface px-5 pb-24 pt-28 sm:px-8 md:px-12 md:pb-32 md:pt-32"
+      className="px-5 pb-24 pt-28 sm:px-8 md:px-12 md:pb-32 md:pt-32"
     >
       <article className="mx-auto max-w-4xl">
         <FadeIn as="header" className="mb-10 md:mb-12">
-          <div className="mb-12 flex items-center justify-between border-b border-surface pb-6">
+          <div className="mb-12 flex items-center justify-between">
             <Link
               href="/projects"
               prefetch={false}
@@ -239,24 +107,10 @@ export default async function ProjectPage({
           </div>
 
           <div className="max-w-[720px]">
-            <div className="mb-5 flex items-center gap-3">
-              <span
-                className="h-px w-5 bg-foreground/25"
-                aria-hidden="true"
-              />
-              <Typography
-                variant="caption"
-                as="p"
-                className="text-base font-medium uppercase tracking-[0.12em] text-subtle-foreground"
-              >
-                {project.category}
-              </Typography>
-            </div>
-
             <Typography
               variant="display"
               as="h1"
-              className="mb-4 font-medium leading-[1.02] tracking-tight"
+              className="case-study-title mb-5 font-medium"
             >
               {project.title}
             </Typography>
@@ -282,21 +136,15 @@ export default async function ProjectPage({
             {projectLinks.length > 0 && (
               <ul aria-label="Project links" className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
                 {projectLinks.map(link => (
-                  <li key={link.id} className="max-w-xs">
+                  <li key={link.kind}>
                     <a
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-describedby={link.description ? link.id : undefined}
                       className="portfolio-link"
                     >
                       {link.label} <span aria-hidden="true">↗</span><NewTabNotice />
                     </a>
-                    {link.description && (
-                      <Typography variant="body-sm" id={link.id} className="mt-2 text-muted-foreground">
-                        {link.description}
-                      </Typography>
-                    )}
                   </li>
                 ))}
               </ul>
@@ -314,8 +162,9 @@ export default async function ProjectPage({
 
         <section aria-labelledby="problem-heading" className="mb-14 space-y-5">
           <h2 id="problem-heading" className="h2">The problem</h2>
-          <p className="text-muted-foreground">{project.caseStudy.problem.challenge}</p>
-          <p className="text-muted-foreground">{project.caseStudy.problem.stakes}</p>
+          <p className="text-muted-foreground">
+            {project.caseStudy.problem.challenge} {project.caseStudy.problem.stakes}
+          </p>
         </section>
 
         <section aria-labelledby="contribution-heading" className="mb-14 space-y-5">
@@ -323,19 +172,6 @@ export default async function ProjectPage({
           <div className="space-y-4 text-muted-foreground">
             {roleScope.ownership.map(item => <p key={item}>{item}</p>)}
           </div>
-        </section>
-
-        <section aria-labelledby="decision-heading" className="mb-14 space-y-6">
-          <h2 id="decision-heading" className="h2">The choices behind the work</h2>
-          <p className="text-muted-foreground">{project.caseStudy.solution.summary}</p>
-          {project.caseStudy.decisions.map(decision => <div key={decision.title} className="space-y-3 border-t border-surface pt-5">
-            <h3 className="font-medium">{decision.title}</h3>
-            <p className="text-muted-foreground">{decision.constraint}</p>
-            <p>{decision.decision}</p>
-            <p className="text-muted-foreground">{decision.rationale}</p>
-            {decision.tradeoff && <p className="text-muted-foreground">{decision.tradeoff}</p>}
-            {decision.validation && <p className="text-muted-foreground">{decision.validation}</p>}
-          </div>)}
         </section>
 
         {project.caseStudy.visuals.filter(visual => visual.kind === 'supporting').map(visual => (
@@ -346,17 +182,9 @@ export default async function ProjectPage({
 
         <section aria-labelledby="outcome-heading" className="mb-14 space-y-5">
           <h2 id="outcome-heading" className="h2">Outcome</h2>
-          {impact.filter(item => item !== leadImpact).map(item => (
-            <p key={item.label} className="text-muted-foreground">{item.context}</p>
-          ))}
-        </section>
-
-        <section aria-labelledby="learnings-heading" className="mb-14 space-y-5">
-          <h2 id="learnings-heading" className="h2">What I learned</h2>
-          {project.caseStudy.learnings.lessons.map(lesson => <p key={lesson} className="text-muted-foreground">{lesson}</p>)}
-          <h3 className="font-medium">What comes next</h3>
-          {project.caseStudy.learnings.improvements.map(item => <p key={item} className="text-muted-foreground">{item}</p>)}
-          {project.caseStudy.learnings.unvalidated.map(item => <p key={item} className="text-muted-foreground">{item}</p>)}
+          <p className="project-outcome max-w-prose text-muted-foreground">
+            {project.caseStudy.outcomeSummary}
+          </p>
         </section>
 
         <section aria-labelledby="stack-heading" className="mb-16 space-y-5">
@@ -368,16 +196,14 @@ export default async function ProjectPage({
 
         {nextProject ? (
           <FadeIn
-            delay={540}
             as="footer"
-            className={`border-t ${SURFACE.hairline} pt-10`}
+            className={`border-t ${SURFACE.hairline} pt-5`}
           >
-            <NextProjectCard
-              category={nextProject.category}
-              slug={nextProject.slug}
-              summary={nextProject.caseStudy.summary}
-              title={nextProject.title}
-            />
+            <Link href={`/projects/${nextProject.slug}`} className="portfolio-link flex-wrap justify-start">
+              <span className="text-muted-foreground">Next project</span>
+              <span className="font-medium">{nextProject.title}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </FadeIn>
         ) : null}
       </article>

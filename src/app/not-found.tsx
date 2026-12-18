@@ -7,7 +7,7 @@ export default function NotFound(): React.JSX.Element {
     <main
       id="main-content"
       tabIndex={-1}
-      className="grid min-h-dvh place-items-center bg-surface px-6 py-24"
+      className="grid min-h-dvh place-items-center px-6 py-24"
     >
       <section
         aria-labelledby={NOT_FOUND_HEADING_ID}

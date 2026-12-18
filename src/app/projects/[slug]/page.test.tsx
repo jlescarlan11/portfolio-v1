@@ -2,10 +2,9 @@ import React from 'react';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { projects } from '@/features/projects';
-import ProjectPage, {
-  generateMetadata,
-  ProjectHero
-} from './page';
+import { projectStories } from '@/features/projects/stories';
+import { ProjectHero } from '@/features/projects/components/ProjectHero';
+import ProjectPage, { generateMetadata } from './page';
 
 beforeEach(() => {
   vi.stubGlobal('React', React);
@@ -29,30 +28,48 @@ describe('ProjectPage', () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: project.slug }) }));
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
     expect(screen.getByText(project.caseStudy.summary)).toBeVisible();
+    if (project.listing.homepageRank !== undefined) {
+      expect(project.caseStudy.summary).toBe(projectStories[project.slug].preview);
+    }
     expect(screen.getByText(project.caseStudy.roleScope.role)).toBeVisible();
     for (const item of project.caseStudy.roleScope.ownership) expect(screen.getByText(item)).toBeVisible();
-    expect(screen.getByText(project.caseStudy.problem.challenge)).toBeVisible();
-    for (const item of project.caseStudy.decisions) expect(screen.getByText(item.decision)).toBeVisible();
-    for (const lesson of project.caseStudy.learnings.lessons) expect(screen.getByText(lesson)).toBeVisible();
-    for (const item of project.caseStudy.impact) expect(screen.getByText(item.context)).toBeVisible();
-    for (const visual of project.caseStudy.visuals) expect(screen.getByRole('img', { name: visual.alt })).toBeVisible();
+    const problem = screen.getByRole('region', { name: 'The problem' });
+    expect(problem).toHaveTextContent(project.caseStudy.problem.challenge);
+    expect(problem).toHaveTextContent(project.caseStudy.problem.stakes);
+    expect(screen.queryByRole('heading', { name: 'The choices behind the work' })).not.toBeInTheDocument();
+    const outcome = screen.getByRole('region', { name: 'Outcome' });
+    expect(within(outcome).getByText(project.caseStudy.outcomeSummary)).toBeVisible();
+    expect(outcome.querySelectorAll('p')).toHaveLength(1);
+    expect(screen.queryByRole('heading', { name: 'What comes next' })).not.toBeInTheDocument();
+    const leadImpact = project.caseStudy.impact.find(item => item.showInLead);
+    if (leadImpact) expect(screen.getByText(leadImpact.context)).toBeVisible();
+    for (const visual of project.caseStudy.visuals) {
+      const image = screen.getByRole('img', { name: visual.alt });
+      expect(image).toBeVisible();
+      const caption = image.closest('figure')?.querySelector('figcaption');
+      if (visual.caption) expect(caption).toHaveTextContent(visual.caption);
+      else expect(caption).toBeNull();
+    }
     for (const technology of project.technologies) expect(screen.getByText(technology)).toBeVisible();
     expect(screen.queryByRole('navigation', { name: 'Case study sections' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Engineering Decisions' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Back to projects/ })).toHaveAttribute('href', '/projects');
-    for (const url of [project.links.liveUrl, project.links.githubUrl]) {
+    for (const item of project.caseStudy.evidence) {
+      if (item.description) expect(screen.queryByText(item.description)).not.toBeInTheDocument();
+    }
+    for (const url of [project.links.liveUrl, project.links.githubUrl, project.links.announcementUrl]) {
       if (!url) continue;
       const link = screen.getAllByRole('link').find(link => link.getAttribute('href') === url);
       expect(link).toBeDefined();
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).not.toHaveAttribute('aria-describedby');
     }
   });
 
   it.each([
     ['rent-n-roll', 'Full-Stack Engineer', 'Solo project'],
     ['health', 'Project and Technical Lead', 'Five-person hackathon team'],
-    ['pricecraft', 'Full-Stack Engineer', 'Solo project'],
     ['regex2nfa', 'Frontend Engineer and Product Designer', 'Four-person class project'],
     ['job-pipeline', 'Workflow Automation Engineer', 'Solo project']
   ])('introduces the role and team before the %s screenshot', async (slug, role, team) => {
@@ -64,15 +81,19 @@ describe('ProjectPage', () => {
     expect(header.compareDocumentPosition(screen.getAllByRole('img')[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('puts PriceCraft’s calculator and source links in the opening with separate descriptions', async () => {
-    render(await ProjectPage({ params: Promise.resolve({ slug: 'pricecraft' }) }));
+  it('introduces CamNook’s founder role and public site before the product photo', async () => {
+    render(await ProjectPage({ params: Promise.resolve({ slug: 'camnook' }) }));
 
-    const opening = within(screen.getByRole('heading', { level: 1 }).closest('header')!);
-    const calculator = opening.getByRole('link', { name: /Try the calculator/ });
-    const source = opening.getByRole('link', { name: /View source/ });
-    expect(calculator).toHaveAttribute('href', 'https://pricecraft.netlify.app/');
-    expect(calculator).toHaveAccessibleDescription(/without signing in/i);
-    expect(source).toHaveAccessibleDescription(/tests/i);
+    const header = screen.getByRole('heading', { name: 'CamNook' }).closest('header')!;
+    const opening = within(header);
+    expect(opening.getByText('Founder')).toBeVisible();
+    const site = opening.getByRole('link', { name: /Visit CamNook/ });
+    expect(site).toHaveAttribute('href', 'https://camnook.shop');
+    expect(site).not.toHaveAttribute('aria-describedby');
+    const photo = screen.getByRole('img', { name: /Canon EOS R50 camera/ });
+    expect(header.compareDocumentPosition(photo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const contribution = screen.getByRole('region', { name: 'My contribution' });
+    expect(within(contribution).getByText(/booking checklist for holds and downpayments/)).toBeVisible();
   });
 
   it('shows the HEALTH team’s semifinalist result before the screenshot', async () => {
@@ -85,14 +106,14 @@ describe('ProjectPage', () => {
     expect(announcement).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('includes the overlap and retry checks in the Job Pipeline decision they support', async () => {
+  it('includes the duplicate and overlap checks in the Job Pipeline contribution', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: 'job-pipeline' }) }));
 
-    const decisions = screen.getByRole('region', { name: 'The choices behind the work' });
-    expect(within(decisions).getByText(/Tests cover duplicate listings, stale claims, and overlapping reviews/)).toBeVisible();
+    const contribution = screen.getByRole('region', { name: 'My contribution' });
+    expect(within(contribution).getByText(/duplicate listings, expired claims, and overlapping reviews/)).toBeVisible();
   });
 
-  it('introduces the PACU contract and progress fix before the hero image', async () => {
+  it('introduces the PACU contract and backend refactor before the hero image', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: 'pacu' }) }));
 
     const header = screen.getByRole('heading', { name: 'PACU', level: 1 }).closest('header')!;
@@ -100,32 +121,22 @@ describe('ProjectPage', () => {
 
     expect(within(header).getByText('Software Engineer (Contract)')).toBeVisible();
     expect(within(header).getByText('February–August 2026')).toBeVisible();
-    expect(within(header).getByText(/At Pharmacy & Acute Care University, I fixed .* go past 100%/)).toBeVisible();
-    expect(within(header).getByText(/duplicate certificate records.*undo a content release/)).toBeVisible();
+    expect(within(header).getByText(/I refactored the backend to reduce duplication/)).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'The problem' })).getByText(/course progress could go past 100%/i)).toBeVisible();
     expect(header.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('explains what the public PACU link shows and keeps it separate from the fixes', async () => {
-    render(await ProjectPage({ params: Promise.resolve({ slug: 'pacu' }) }));
-
-    const link = screen.getByRole('link', { name: /Public PACU site/ });
-
-    expect(link).toHaveAccessibleDescription(/browse courses.*progress and certificate records are behind sign-in.*internal tool/i);
   });
 
   it('shows the scope of the PACU fixes and the certificate test result', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: 'pacu' }) }));
 
-    expect(screen.getByText(/I made five code paths use the same completion check/)).toBeVisible();
-    expect(screen.getByText(/The certificate change passed 51 tests/)).toBeVisible();
-    expect(screen.getByText(/prevent duplicate records/)).toBeVisible();
-    expect(screen.getByText(/roll back a content release/)).toBeVisible();
+    expect(screen.getByText(/I brought repeated backend checks into one place/)).toBeVisible();
+    expect(screen.getByText(/prevented duplicate certificate records.*51 tests, including access checks/)).toBeVisible();
   });
 
   it.each([
     ['rent-n-roll', 'health'],
-    ['health', 'pricecraft'],
-    ['pricecraft', 'regex2nfa'],
+    ['health', 'camnook'],
+    ['camnook', 'regex2nfa'],
     ['regex2nfa', 'job-pipeline'],
     ['job-pipeline', 'pacu'],
     ['pacu', 'rent-n-roll']
@@ -143,9 +154,7 @@ describe('ProjectPage', () => {
     expect(card).toHaveAttribute('href', `/projects/${nextSlug}`);
     expect(card).not.toHaveAttribute('target');
     expect(within(card!).getByText(nextProject.title)).toBeVisible();
-    expect(
-      within(card!).getByText(nextProject.caseStudy.summary)
-    ).toBeVisible();
+    expect(card).toHaveAccessibleName(`Next project ${nextProject.title}`);
   });
 });
 

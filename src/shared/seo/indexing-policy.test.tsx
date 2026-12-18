@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createNextConfig } from '../../../next.config';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants';
+import nextConfig, { createNextConfig } from '../../../next.config';
 import {
   getIndexingHeaderRules,
   NOINDEX_DIRECTIVE,
@@ -93,6 +94,16 @@ describe('next.config crawler and redirect wiring', () => {
         }
       ]
     });
+  });
+
+  it('allows Next.js development scripts to evaluate code only in the development phase', async () => {
+    const policyFor = async (phase: string) => {
+      const rules = await nextConfig(phase).headers?.();
+      return rules?.[0].headers.find(header => header.key === 'Content-Security-Policy')?.value;
+    };
+
+    expect(await policyFor(PHASE_DEVELOPMENT_SERVER)).toContain("script-src 'self' 'unsafe-inline' 'unsafe-eval'");
+    expect(await policyFor(PHASE_PRODUCTION_BUILD)).not.toContain("'unsafe-eval'");
   });
 
   it('instructs returning browsers to keep using HTTPS', async () => {

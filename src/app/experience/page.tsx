@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ExperienceHistory } from '@/features/about/ExperienceSection';
 import { aboutContent } from '@/features/about/content';
 
-const description = 'My work in software engineering and production monitoring, and my studies at UP Cebu.';
+const description = 'Software engineering and production monitoring, with a background in mathematics at UP Cebu.';
 
 export const metadata: Metadata = {
   title: 'Experience',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page(): React.JSX.Element {
-  return <main id="main-content" tabIndex={-1} className="bg-surface px-6 pb-24 pt-28 md:pb-32 md:pt-32">
+  return <main id="main-content" tabIndex={-1} className="px-6 pb-24 pt-28 md:pb-32 md:pt-32">
     <div className="mx-auto max-w-4xl">
       <header className="mb-12">
         <Link href="/#experience" className="portfolio-link mb-10"><span aria-hidden="true">←</span> Back to home</Link>

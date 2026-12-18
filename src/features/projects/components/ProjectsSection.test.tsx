@@ -84,15 +84,15 @@ describe('ProjectsSection', () => {
       />
     );
 
-    const priceLink = screen.getByRole('link', {
-      name: `${projectsSectionContent.ctaLabel}: PriceCraft`
+    const camNookLink = screen.getByRole('link', {
+      name: `${projectsSectionContent.ctaLabel}: CamNook`
     });
-    expect(within(priceLink).getByText('React')).toBeVisible();
-    expect(within(priceLink).getByText('TypeScript')).toBeVisible();
-    expect(within(priceLink).getByText('+7')).toBeVisible();
+    expect(within(camNookLink).getByText('Next.js')).toBeVisible();
+    expect(within(camNookLink).getByText('TypeScript')).toBeVisible();
+    expect(within(camNookLink).getByText('+3')).toBeVisible();
     expect(
       screen.queryByRole('link', { name: /Live site for/i })
     ).not.toBeInTheDocument();
-    expect(screen.getByLabelText('PriceCraft: Live')).toBeVisible();
+    expect(screen.getByLabelText('CamNook: Public site')).toBeVisible();
   });
 });

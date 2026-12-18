@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getHomepageProjects, projects, projectsSectionContent } from '@/features/projects';
-import { healthHackathonResult } from '@/features/projects/stories';
+import { healthHackathonResult, projectStories } from '@/features/projects/stories';
 import { FadeIn } from '@/shared/components/FadeIn';
 import { Typography } from '@/shared/components/Typography';
 import { siteConfig } from '@/shared/site/config';
@@ -46,15 +46,15 @@ const catalogProjects = [
 const previews: Partial<Record<string, { workType: string; contribution: string }>> = {
   pacu: {
     workType: 'Client contract',
-    contribution: 'I fixed course progress that could go over 100%, prevented duplicate certificate records, and made it safer to move content into production.'
+    contribution: projectStories.pacu.preview
   },
-  pricecraft: {
-    workType: 'Personal product',
-    contribution: 'I built a tool for small food businesses to price recipes and check the prices it reads from receipts before updating ingredient costs.'
+  camnook: {
+    workType: 'Founder',
+    contribution: projectStories.camnook.preview
   },
   health: {
     workType: healthHackathonResult,
-    contribution: 'I led a five-person team building a prototype for Naga City with offline health records and safety checks that run before AI triage.'
+    contribution: projectStories.health.preview
   },
   'rent-n-roll': {
     workType: 'Solo pre-launch marketplace',
@@ -72,7 +72,7 @@ const previews: Partial<Record<string, { workType: string; contribution: string 
 
 export default function ProjectsPage(): React.JSX.Element {
   return (
-    <main id="main-content" tabIndex={-1} className="bg-surface px-6 pb-24 pt-28 md:pb-32 md:pt-32">
+    <main id="main-content" tabIndex={-1} className="px-6 pb-24 pt-28 md:pb-32 md:pt-32">
       <div className="mx-auto max-w-5xl">
         <FadeIn as="header" className="mb-14">
           <Link href="/#work" prefetch={false} className="portfolio-link mb-10">
@@ -110,7 +110,7 @@ export default function ProjectsPage(): React.JSX.Element {
                         {preview?.contribution ?? project.description}
                       </Typography>
                     </div>
-                    <div className={`relative aspect-video overflow-hidden rounded-xl border border-surface ${thumbnail.fit === 'contain' ? 'bg-white' : 'bg-surface-muted'}`}>
+                    <div className={`relative aspect-video overflow-hidden rounded-xl ${thumbnail.fit === 'contain' ? 'bg-white' : 'bg-surface-muted'}`}>
                       <Image
                         src={thumbnail.src}
                         alt={thumbnail.alt}

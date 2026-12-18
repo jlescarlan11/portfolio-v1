@@ -32,11 +32,11 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toContain('I studied mathematics at UP Cebu');
     expect(prompt).toContain('51 passing tests');
     expect(prompt).toContain('University of the Philippines Cebu');
-    expect(prompt).toContain('300+ tests — Pricing changes checked');
-    expect(prompt).toContain('7 workflows — Jobs split by responsibility');
+    expect(prompt).toContain('Time-limited holds — Protection against double-booking');
+    expect(prompt).toContain('7 workflows — Steps can run independently');
     expect(prompt).toContain('Validated; disabled by default');
     expect(prompt).toContain(
-      '**Selected projects:** PriceCraft and HEALTH'
+      '**Selected projects:** CamNook and HEALTH'
     );
   });
 

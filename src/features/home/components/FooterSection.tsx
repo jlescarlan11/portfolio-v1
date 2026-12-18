@@ -14,7 +14,7 @@ export default function FooterSection({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-surface bg-surface px-6 py-10 sm:px-10 md:px-12">
+    <footer className="border-t border-surface px-6 py-10 sm:px-10 md:px-12">
       <div className="mx-auto max-w-5xl">
 
         {/* ── Top row: identity left, nav right ── */}

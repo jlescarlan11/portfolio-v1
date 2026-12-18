@@ -24,8 +24,8 @@ const directAnswers: ReadonlyArray<readonly [RegExp, string]> = [
     'HEALTH demonstrates mobile development with React Native and Expo, including offline care records stored on-device.'
   ],
   [
-    /^(?:what is|what's|tell me about) pricecraft$/,
-    'PriceCraft is a live, offline-capable pricing app that helps small food businesses turn ingredient, labor, and overhead costs into selling prices.'
+    /^(?:what is|what's|tell me about) camnook$/,
+    'John founded CamNook, a camera rental service for the Canon EOS R50 in Metro Cebu. He built the platform for checking dates, requesting a hold, and uploading a downpayment receipt for approval.'
   ],
   [
     /^(?:has rent n roll launched(?:,? and how many customers does it have)?|how many (?:customers|users) does rent n roll have|is rent n roll (?:live|launched)|what is rent n roll's launch status)$/,

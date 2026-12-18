@@ -77,11 +77,11 @@ export default function NavigationBar({
 
   const pillBase = [
     'flex items-center gap-1',
-    'rounded-full border px-1 py-1 sm:px-3 sm:py-2',
+    'rounded-full px-1 py-1 sm:px-3 sm:py-2',
     'backdrop-blur-md transition-colors duration-500',
     isPastHero
-      ? 'border-foreground/15 bg-background/80'
-      : 'border-surface bg-surface-glass'
+      ? 'bg-background/80 shadow-sm'
+      : 'bg-surface-glass'
   ].join(' ');
 
   return (

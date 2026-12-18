@@ -44,7 +44,6 @@ export type ProjectVisualSection =
 interface ProjectVisualBase {
   src: string;
   alt: string;
-  caption: string;
   sourceLabel: string;
 }
 
@@ -52,17 +51,19 @@ export type ProjectEvidenceKind = 'live-product' | 'public-repository' | 'organi
 
 export interface ProjectEvidence {
   kind: ProjectEvidenceKind;
-  description: string;
+  description?: string;
   linkLabel?: string;
 }
 
 export interface ProjectHeroVisual extends ProjectVisualBase {
   kind: 'hero';
+  caption?: string;
 }
 
 export interface ProjectSupportingVisual extends ProjectVisualBase {
   kind: 'supporting';
   section: ProjectVisualSection;
+  caption: string;
 }
 
 export type ProjectVisual = ProjectHeroVisual | ProjectSupportingVisual;
@@ -83,6 +84,7 @@ export interface ProjectCaseStudy {
   problem: ProjectProblem;
   solution: ProjectSolution;
   learnings: ProjectLearnings;
+  outcomeSummary: string;
   impact: ProjectImpact[];
   decisions: ProjectDecision[];
   highlights: string[];

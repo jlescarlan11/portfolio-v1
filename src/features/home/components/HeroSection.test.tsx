@@ -62,9 +62,13 @@ describe('HeroSection', () => {
 
     expect(container.querySelector('#about')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Hi, I’m John.' })).toBeVisible();
-    expect(screen.getByText(heroContent.tagline)).toBeVisible();
-    expect(screen.getByRole('link', { name: /I led Team CTRL\+H, a Health-track semifinalist at the Naga City Mayoral Hackathon/i }))
-      .toHaveAttribute('href', '/projects/health');
+    const healthLink = screen.getByRole('link', { name: /^HEALTH$/ });
+    expect(healthLink).toHaveAttribute('href', 'https://www.facebook.com/share/1cYfj7dow8/');
+    expect(healthLink).toHaveAttribute('target', '_blank');
+    expect(healthLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(healthLink.closest('p')).toHaveTextContent(
+      'I build apps that make everyday tasks easier, including HEALTH, a project I led to help people find care.'
+    );
     expect(
       screen.getByRole('link', { name: 'See my work' })
     ).toHaveAttribute('href', '#work');

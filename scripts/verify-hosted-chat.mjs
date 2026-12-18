@@ -71,10 +71,10 @@ if (!baseUrl) {
     },
     {
       id: 'Q8',
-      prompt: 'What is PriceCraft?',
+      prompt: 'What is CamNook?',
       validate: answer => isShortAnswer(answer) &&
-        /pricing|selling prices/i.test(answer) && /food businesses/i.test(answer) &&
-        !/typescript|supabase|tesseract|vitest|tailwind/i.test(answer)
+        /founded/i.test(answer) && /camera rental/i.test(answer) &&
+        !/typescript|supabase|postgresql|resend|tailwind/i.test(answer)
     },
     {
       id: 'Q9',

@@ -37,27 +37,27 @@ describe('Experience disclosure', () => {
     for (const item of aboutContent.experience) for (const responsibility of item.responsibilities) expect(work.getByText(responsibility)).toBeVisible();
     expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/#experience');
   });
-  it('leads with the core stack and links to projects that use it', () => {
+  it('leads with AI and automation and keeps the core stack visible', () => {
     render(<StackPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Stack' })).toBeVisible();
+    expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('AI and automation');
+    const ai = within(screen.getByRole('region', { name: 'AI and automation' }));
+    expect(ai.getAllByRole('listitem').map(item => item.textContent)).toEqual([
+      'OpenAI Codex', 'OpenAI API', 'Gemini API', 'Groq API', 'n8n'
+    ]);
     const core = within(screen.getByRole('region', { name: 'Core stack' }));
     expect(core.getAllByRole('listitem').map(item => item.textContent)).toEqual([
       'React', 'TypeScript', 'Node.js', 'PostgreSQL'
     ]);
-    for (const [name, href] of [
-      ['PACU', '/projects/pacu'],
-      ['PriceCraft', '/projects/pricecraft'],
-      ['HEALTH', '/projects/health']
-    ]) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
-    }
+    expect(screen.queryByRole('heading', { name: 'How I use these tools' })).not.toBeInTheDocument();
     for (const category of aboutContent.techCategories) for (const item of category.items) expect(screen.getAllByText(item.label).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/#experience');
   });
   it('distinguishes the certificate PDF from Coursera verification links', () => {
     render(<CertificatesPage />);
-    expect(screen.getByRole('heading', { level: 2, name: 'GCI World April 2026' })).toBeVisible();
-    expect(screen.getByText('31 August 2026')).toHaveAttribute('datetime', '2026-08-31');
+    expect(screen.getByRole('heading', { level: 2, name: 'GCI World' })).toBeVisible();
+    expect(screen.getByText('Matsuo-Iwasawa Lab, University of Tokyo')).toBeVisible();
+    expect(screen.getByText('2026')).toHaveAttribute('datetime', '2026-08-31');
     expect(screen.getByRole('link', { name: /View certificate \(PDF\).*GCI World/ }))
       .toHaveAttribute('href', '/certificates/gci-world-april-2026.pdf');
     expect(screen.getByRole('link', { name: /Verify on Coursera.*Amazon Junior Software Developer/ }))

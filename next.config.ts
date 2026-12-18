@@ -1,11 +1,12 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 import { getIndexingHeaderRules } from './src/shared/seo/indexing-policy';
 
-const SECURITY_HEADERS = [
+const getSecurityHeaders = (isDevelopment: boolean) => [
   {
     key: 'Content-Security-Policy',
     value:
-      "base-uri 'self'; connect-src 'self'; default-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; img-src 'self' data:; media-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'none'"
+      `base-uri 'self'; connect-src 'self'; default-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; img-src 'self' data:; media-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; worker-src 'none'`
   },
   {
     key: 'Permissions-Policy',
@@ -31,7 +32,8 @@ const SECURITY_HEADERS = [
 
 export function createNextConfig(
   context?: string,
-  vercelEnvironment?: string
+  vercelEnvironment?: string,
+  isDevelopment = false
 ): NextConfig {
   return {
     poweredByHeader: false,
@@ -44,7 +46,7 @@ export function createNextConfig(
       return [
         {
           source: '/:path*',
-          headers: [...SECURITY_HEADERS, ...indexingHeaders]
+          headers: [...getSecurityHeaders(isDevelopment), ...indexingHeaders]
         }
       ];
     },
@@ -60,9 +62,10 @@ export function createNextConfig(
   };
 }
 
-const nextConfig = createNextConfig(
+const nextConfig = (phase: string): NextConfig => createNextConfig(
   process.env.CONTEXT,
-  process.env.VERCEL_ENV
+  process.env.VERCEL_ENV,
+  phase === PHASE_DEVELOPMENT_SERVER
 );
 
 export default nextConfig;

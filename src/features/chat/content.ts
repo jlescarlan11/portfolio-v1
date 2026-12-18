@@ -19,7 +19,7 @@ export const CHAT_CONTACT_ANSWER = `Email John at ${contactContent.email} or con
 export const CHAT_OVERVIEW_ANSWER = `John Lester Escarlan is a full-stack software engineer in Cebu City. He studied mathematics at the University of the Philippines Cebu.
 
 - **Work:** Freelance engineering, pharmacy learning software, and production monitoring
-- **Selected projects:** PriceCraft and HEALTH
+- **Selected projects:** CamNook and HEALTH
 - **Focus:** Engineering roles and freelance work
 
 Reach him at ${contactContent.email} or [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)`;
@@ -68,11 +68,7 @@ export function buildSystemPrompt(): string {
           ? `status: ${p.caseStudy.roleScope.status}`
           : undefined
       ].filter((value): value is string => Boolean(value)).join('; ');
-      const featuredImpact =
-        (p.slug === 'pricecraft'
-          ? p.caseStudy.impact.find(item => item.kind === 'implementation')
-          : undefined) ??
-        p.caseStudy.impact[0];
+      const featuredImpact = p.caseStudy.impact[0];
       const impact = featuredImpact
         ? `${featuredImpact.value} — ${featuredImpact.label}`
         : 'No public metric';
@@ -100,7 +96,7 @@ Email: ${contactContent.email}
 GitHub: https://github.com/jlescarlan11
 LinkedIn: https://www.linkedin.com/in/john-lester-escarlan/
 
-About: ${heroContent.tagline}
+About: ${heroContent.tagline}.
 Journey: ${journeyContent.paragraphs[0]}
 Current focus: ${currentFocusContent.intro}
 

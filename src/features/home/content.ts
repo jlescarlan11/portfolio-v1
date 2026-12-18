@@ -15,7 +15,7 @@ export interface HeroContent {
   name: string;
   role: string;
   tagline: string;
-  recognition: HeroCta;
+  featuredProject: HeroCta & { description: string };
   primaryCta: HeroCta;
   secondaryCta: HeroCta;
   profileImage: {
@@ -39,11 +39,11 @@ export interface ImpactSnapshotContent {
 export const heroContent: HeroContent = {
   name: 'John Lester Escarlan',
   role: 'Full-Stack Software Engineer',
-  tagline:
-    'I build and maintain web applications with React, TypeScript, Node.js, and PostgreSQL. My work spans client features, production fixes, and release automation.',
-  recognition: {
-    label: 'I led Team CTRL+H, a Health-track semifinalist at the Naga City Mayoral Hackathon.',
-    href: '/projects/health'
+  tagline: 'I build apps that make everyday tasks easier',
+  featuredProject: {
+    label: 'HEALTH',
+    description: 'a project I led to help people find care',
+    href: 'https://www.facebook.com/share/1cYfj7dow8/'
   },
   primaryCta: {
     label: 'See my work',

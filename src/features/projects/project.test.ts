@@ -18,7 +18,7 @@ import { aboutContent } from '../../features/about/content.ts';
 const EXPECTED_PROJECT_SLUGS = [
   'rent-n-roll',
   'health',
-  'pricecraft',
+  'camnook',
   'regex2nfa',
   'job-pipeline',
   'pacu'
@@ -84,7 +84,7 @@ test('keeps the project catalog and leads featured work with the résumé projec
   assert.equal(projects[0].title, 'Rent N Roll');
   assert.deepEqual(
     getHomepageProjects().map(project => project.slug),
-    ['pricecraft', 'health', 'pacu']
+    ['camnook', 'health', 'pacu']
   );
 });
 
@@ -142,7 +142,7 @@ test('project section names the product range without unsupported adoption claim
       'pharmacy learning platform',
       'rental marketplace',
       'civic health app',
-      'pricing tool',
+      'camera rental platform',
       'automata workspace',
       'job-search pipeline',
       'user problem',
@@ -169,11 +169,11 @@ test('case-study openings describe concrete user problems', () => {
       'immediate danger',
       'connectivity drops'
     ],
-    pricecraft: [
-      'small food businesses',
-      'ingredient costs',
-      'base recipe',
-      'real margins'
+    camnook: [
+      'Metro Cebu',
+      'available',
+      'single kit',
+      'deposit'
     ],
     regex2nfa: [
       'students',
@@ -236,7 +236,7 @@ test('all projects provide complete case-study content', () => {
       project.caseStudy.evidence.length > 0 &&
         project.caseStudy.evidence.every(item =>
           ['live-product', 'public-repository', 'organizer-announcement'].includes(item.kind) &&
-          item.description.trim()
+          (item.description?.trim() || item.linkLabel?.trim())
         ),
       `${project.title} should have complete public evidence`
     );
@@ -352,8 +352,8 @@ test('all projects provide complete case-study content', () => {
         `${project.title} should have a non-empty visuals[${index}].alt`
       );
       assert.ok(
-        visual.caption.trim(),
-        `${project.title} should have a non-empty visuals[${index}].caption`
+        (visual.kind === 'hero' && visual.caption === undefined) || visual.caption?.trim(),
+        `${project.title} visuals[${index}] should have a non-empty caption when required or supplied`
       );
       assert.ok(
         visual.sourceLabel.trim(),
@@ -395,8 +395,8 @@ test('getProjectBySlug returns undefined for an unknown slug', () => {
 test('getNextProject follows source order and wraps the final project', () => {
   const expectedNextProjects: Record<string, string> = {
     'rent-n-roll': 'health',
-    health: 'pricecraft',
-    pricecraft: 'regex2nfa',
+    health: 'camnook',
+    camnook: 'regex2nfa',
     regex2nfa: 'job-pipeline',
     'job-pipeline': 'pacu',
     pacu: 'rent-n-roll'
@@ -592,59 +592,14 @@ test('HEALTH copy uses precise safety, offline, and team claims', () => {
   );
 });
 
-test('PriceCraft copy reflects its current pricing and persistence capabilities', () => {
-  const priceCraft = projects.find(project => project.slug === 'pricecraft');
-  assert.ok(priceCraft, 'PriceCraft should exist');
-
+test('CamNook credits the founder and describes its rental workflows', () => {
+  const camNook = projects.find(project => project.slug === 'camnook');
+  assert.ok(camNook);
+  assert.equal(camNook.caseStudy.roleScope.role, 'Founder');
   assertIncludesEvery(
-    getProjectCopy(priceCraft),
-    [
-      'markup',
-      'profit-margin',
-      'shared recipe costs',
-      'product variants',
-      'offline',
-      'Supabase',
-      'Row-Level Security',
-      'saved work into an account',
-      'JSON import and export',
-      'installable PWA',
-      'receipt',
-      'OCR',
-      'ingredient catalog',
-      'price history',
-      'user confirmation',
-      '300+ tests'
-    ],
-    'PriceCraft copy'
-  );
-  assertIncludesEvery(
-    [
-      priceCraft.caseStudy.problem.audience,
-      priceCraft.caseStudy.problem.challenge,
-      priceCraft.caseStudy.problem.stakes,
-      ...priceCraft.caseStudy.problem.constraints
-    ].join(' '),
-    [
-      'small food businesses',
-      'spreadsheets',
-      'ingredient costs',
-      'real margins',
-      'shared recipe costs',
-      'connectivity'
-    ],
-    'PriceCraft problem'
-  );
-  assertIncludesEvery(
-    priceCraft.technologies.join(' '),
-    ['Supabase', 'PostgreSQL', 'Tesseract.js', 'Vitest', 'Vite PWA'],
-    'PriceCraft technologies'
-  );
-  assert.equal(priceCraft.completedAt, '2026-05');
-  assert.equal(priceCraft.caseStudy.roleScope.team, 'Solo project');
-  assert.doesNotMatch(
-    getProjectCopy(priceCraft),
-    /\b(?:active users?|customers?|revenue|sales|conversion rate|response time|load time)\b/i
+    getProjectCopy(camNook),
+    ['Canon EOS R50', 'PostgreSQL', 'time-limited holds', '50% downpayment', 'uploads the receipt', 'pickup', 'return', 'deposit refund', 'retryable email'],
+    'CamNook copy'
   );
 });
 
@@ -667,7 +622,8 @@ test('Job Pipeline copy reflects the version 2.0 architecture and manual boundar
       'versioned configuration',
       '89-field',
       'canonical job',
-      '147 deterministic tests',
+      '147 tests',
+      'deterministic tests',
       'disabled by default',
       'never applies for a job'
     ],
@@ -737,9 +693,8 @@ test('project evidence points to the expected public destinations', () => {
       githubUrl: 'https://github.com/jlescarlan11/health',
       announcementUrl: 'https://www.facebook.com/photo/?fbid=122119673397051230&set=pcb.122119673733051230'
     },
-    pricecraft: {
-      githubUrl: 'https://github.com/jlescarlan11/pricecraft',
-      liveUrl: 'https://pricecraft.netlify.app/'
+    camnook: {
+      liveUrl: 'https://camnook.shop'
     },
     regex2nfa: {
       liveUrl: 'https://regex2nfa.vercel.app',
@@ -766,7 +721,7 @@ test('each short description stays aligned with visible case-study positioning',
   const sharedClaims: Record<string, string[]> = {
     'rent-n-roll': ['pre-launch', 'marketplace', 'PayMongo'],
     health: ['health', 'Gemini', 'offline'],
-    pricecraft: ['pricing', 'PWA', 'receipt'],
+    camnook: ['Canon EOS R50', 'receipt', 'deposit'],
     regex2nfa: ['interactive', 'regular expressions', 'Thompson'],
     'job-pipeline': ['seven', 'n8n', 'manual'],
     pacu: ['pharmacy', 'learning-progress', 'certificate', 'content']
@@ -804,7 +759,7 @@ test('project outcomes distinguish delivered value from implementation evidence'
   const expectedImplementationEvidence: Record<string, string[]> = {
     'rent-n-roll': ['24 queries'],
     health: [],
-    pricecraft: ['300+ tests'],
+    camnook: ['Time-limited holds'],
     regex2nfa: ['4 routes'],
     'job-pipeline': ['147 tests'],
     pacu: ['5 code paths', '51 passing tests']

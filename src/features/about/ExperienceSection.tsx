@@ -7,7 +7,7 @@ import { SiGoogle } from 'react-icons/si';
 import { FiArrowRight, FiFileText } from 'react-icons/fi';
 import { NewTabNotice } from '@/shared/components/NewTabNotice';
 import { formatMonthYear, isRenderableExternalUrl, isRenderableInternalPath } from '@/shared/lib/project';
-import { stackExamples, type AboutContent } from './content';
+import type { AboutContent } from './content';
 
 function IssuerLogo({ issuer }: { issuer?: string }): React.JSX.Element {
   return (
@@ -109,62 +109,30 @@ export function ExperienceHistory({ content }: { content: AboutContent }): React
 }
 
 export function FullStack({ content }: { content: AboutContent }): React.JSX.Element {
-  const [core, ...otherCategories] = content.techCategories;
-
   return (
-    <div className="space-y-10">
-      {core && (
-        <section aria-labelledby="core-stack-heading">
-          <h2 id="core-stack-heading" className="h2 mb-4">{core.category}</h2>
+    <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      {content.techCategories.map(({ category, items }, index) => (
+        <section
+          key={category}
+          aria-labelledby={`stack-category-${index}`}
+          className="first:sm:col-span-2"
+        >
+          <h2 id={`stack-category-${index}`} className="h2 mb-4">{category}</h2>
           <ul className="flex flex-wrap gap-2">
-            {core.items.map(item => <li className="stack-chip" key={item.label}>{item.label}</li>)}
+            {items.map(item => <li className="stack-chip" key={item.label}>{item.label}</li>)}
           </ul>
         </section>
-      )}
-      <section aria-labelledby="stack-projects-heading">
-        <h2 id="stack-projects-heading" className="h2 mb-5">How I use these tools</h2>
-        <ul className="space-y-5">
-          {stackExamples.map(({ slug, title, description }) => (
-            <li key={slug} className="space-y-1">
-              <h3 className="h3">
-                <Link href={`/projects/${slug}`} className="portfolio-link">
-                  {title}<FiArrowRight aria-hidden="true" />
-                </Link>
-              </h3>
-              <p className="text-muted-foreground">{description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="other-tools-heading">
-        <h2 id="other-tools-heading" className="h2 mb-5">Other tools I use</h2>
-        <div className="space-y-5">
-          {otherCategories.map(({ category, items }) => (
-            <div key={category}>
-              <h3 className="h3 mb-3">{category}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {items.map(item => <li className="stack-chip" key={item.label}>{item.label}</li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      ))}
     </div>
   );
 }
-
-const certificateDateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
 
 export function CertificateCards({ content }: { content: AboutContent }): React.JSX.Element {
   return (
     <div className="certificate-grid">
       {content.certifications.map(({ name, issuer, description, issuedOn, year, url }) => {
         const isCertificatePdf = isRenderableInternalPath(url);
+        const displayYear = issuedOn?.slice(0, 4) ?? year;
 
         return (
           <article className="certificate-card" key={name}>
@@ -172,11 +140,9 @@ export function CertificateCards({ content }: { content: AboutContent }): React.
             <h2 className="h3">{name}</h2>
             <p className="text-muted-foreground">{issuer}</p>
             {description && <p className="text-muted-foreground">{description}</p>}
-            {issuedOn ? (
-              <p className="text-muted-foreground">
-                Issued <time dateTime={issuedOn}>{certificateDateFormat.format(new Date(issuedOn))}</time>
-              </p>
-            ) : year && <time dateTime={year} className="text-muted-foreground">{year}</time>}
+            {displayYear && (
+              <time dateTime={issuedOn ?? displayYear} className="text-muted-foreground">{displayYear}</time>
+            )}
             {(isCertificatePdf || isRenderableExternalUrl(url)) && (
               <a href={url} target="_blank" rel="noopener noreferrer" className="portfolio-link certificate-action">
                 {isCertificatePdf ? 'View certificate (PDF)' : 'Verify on Coursera'}

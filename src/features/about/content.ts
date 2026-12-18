@@ -61,7 +61,7 @@ export const aboutContent: AboutContent = {
   intro:
     'I studied mathematics at the University of the Philippines Cebu. My software work has included building client features, fixing production issues on a pharmacy learning platform, and monitoring live services.',
   skillsHeading: 'Core stack',
-  skillsIntro: 'I build interfaces with React and TypeScript and use Node.js and PostgreSQL for APIs and data.',
+  skillsIntro: 'I build web and mobile apps and use AI for features like portfolio chat and application drafts I review before sending.',
   credentialsHeading: 'Certificates',
   credentialsIntro: 'Selected courses and certificates in data science, software development, and project management.',
   experienceHeading: 'Experience',
@@ -69,6 +69,16 @@ export const aboutContent: AboutContent = {
   certificationsVisibleCount: 2,
 
   techCategories: [
+    {
+      category: 'AI and automation',
+      items: [
+        { label: 'OpenAI Codex' },
+        { label: 'OpenAI API' },
+        { label: 'Gemini API' },
+        { label: 'Groq API' },
+        { label: 'n8n' }
+      ]
+    },
     {
       category: 'Core stack',
       items: [
@@ -121,11 +131,7 @@ export const aboutContent: AboutContent = {
       category: 'Integrations',
       items: [
         { label: 'Tesseract.js' },
-        { label: 'Gemini API' },
-        { label: 'PayMongo' },
-        { label: 'n8n' },
-        { label: 'OpenAI API' },
-        { label: 'Groq API' }
+        { label: 'PayMongo' }
       ]
     }
   ],
@@ -153,10 +159,10 @@ export const aboutContent: AboutContent = {
       startDate: '2026-02',
       endDate: '2026-08',
       responsibilities: [
-        'I fixed progress above 100%, missing required readings, and incorrect FastTrack status. I made five code paths use the same completion check.',
-        'I made certificate records safe to retry, added a database rule to prevent duplicates, and supported migration and backfill. The change passed 51 tests, including authorization checks.',
-        'I built a tool to release course content from development to production. It checks completeness, takes a snapshot, preserves IDs, applies changes in a transaction, verifies the result, and supports rollback.',
-        'I scoped specialty-review exam lookups to the correct enrollment and fixed course-group mapping so other enrollments couldn’t affect access.'
+        'Fixed progress above 100%, missing required readings, and incorrect FastTrack status by making five code paths use the same completion check.',
+        'Made certificate records safe to retry, added a database rule to prevent duplicates, and supported migration and backfill. The change passed 51 tests, including authorization checks.',
+        'Built a tool to release course content from development to production. It checks completeness, takes a snapshot, preserves IDs, applies changes in a transaction, verifies the result, and supports rollback.',
+        'Scoped specialty-review exam lookups to the correct enrollment and fixed course-group mapping so other enrollments couldn’t affect access.'
       ]
     },
     {
@@ -168,10 +174,10 @@ export const aboutContent: AboutContent = {
       endDate: null,
       isCurrent: true,
       responsibilities: [
-        'I fixed 12+ production issues that blocked client work, with an average turnaround under 24 hours.',
-        'I automated releases, removing 15+ manual steps and saving about four engineering hours a week.',
-        'I delivered three client-facing features with React, TypeScript, and Node.js.',
-        'I documented REST APIs, cutting contributor onboarding from one week to two days.'
+        'Fixed 12+ production issues that blocked client work, with an average turnaround under 24 hours.',
+        'Automated releases, removing 15+ manual steps and saving about four engineering hours a week.',
+        'Delivered three client-facing features with React, TypeScript, and Node.js.',
+        'Documented REST APIs, cutting contributor onboarding from one week to two days.'
       ]
     },
     {
@@ -182,19 +188,18 @@ export const aboutContent: AboutContent = {
       startDate: '2025-06',
       endDate: '2026-11',
       responsibilities: [
-        'I identified and escalated 25+ incidents across eight production services before they reached users.',
-        'I wrote eight recovery runbooks that helped engineers resolve Tier 1 issues without escalation and cut average triage time by 30%.'
+        'Identified and escalated 25+ incidents across eight production services before they reached users.',
+        'Wrote eight recovery runbooks that helped engineers resolve Tier 1 issues without escalation and cut average triage time by 30%.'
       ]
     }
   ],
 
   certifications: [
     {
-      name: 'GCI World April 2026',
-      issuer: 'Matsuo-Iwasawa Laboratory, Graduate School of Engineering, The University of Tokyo',
+      name: 'GCI World',
+      issuer: 'Matsuo-Iwasawa Lab, University of Tokyo',
       year: '2026',
       issuedOn: '2026-08-31',
-      description: 'I completed the April 2026 course in data science theory and implementation and passed the final assessment.',
       url: '/certificates/gci-world-april-2026.pdf'
     },
     {
@@ -211,31 +216,3 @@ export const aboutContent: AboutContent = {
     }
   ]
 };
-
-export const stackExamples = [
-  {
-    slug: 'pacu',
-    title: 'PACU',
-    description: 'React and TypeScript study tools, with Node.js APIs and PostgreSQL for learner progress and certificate records.'
-  },
-  {
-    slug: 'pricecraft',
-    title: 'PriceCraft',
-    description: 'An offline-capable React and TypeScript pricing calculator with Supabase sync and Vitest coverage for pricing calculations.'
-  },
-  {
-    slug: 'health',
-    title: 'HEALTH',
-    description: 'A React Native and Expo app that stores care records offline in SQLite and syncs them with a Node.js, Prisma, and PostgreSQL backend.'
-  },
-  {
-    slug: 'rent-n-roll',
-    title: 'Rent N Roll',
-    description: 'A Next.js rental marketplace with typed Supabase database calls and PayMongo webhooks for payment and deposit updates.'
-  },
-  {
-    slug: 'job-pipeline',
-    title: 'Job Pipeline',
-    description: 'Seven n8n workflows that rank job listings and use Groq to prepare application drafts for manual review.'
-  }
-];

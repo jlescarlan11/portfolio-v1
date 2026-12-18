@@ -29,7 +29,7 @@ export default function SectionFrame({
   showTopBorder = true
 }: SectionFrameProps): React.JSX.Element {
   const rootClasses = [
-    'relative overflow-hidden bg-surface scroll-mt-0',
+    'relative overflow-hidden scroll-mt-0',
     showTopBorder ? 'border-t border-surface-subtle' : '',
     compact
       ? 'px-6 sm:px-10 md:px-12 pt-16 md:pt-20 pb-8 md:pb-12'

@@ -136,11 +136,11 @@ describe('NavigationBar visibility', () => {
     });
     const pill = navigation.querySelector('ul');
 
-    expect(pill).toHaveClass('border-foreground/15');
+    expect(pill).toHaveClass('bg-background/80', 'shadow-sm');
 
     vi.stubGlobal('innerHeight', 1_200);
     fireEvent(window, new Event('resize'));
 
-    expect(pill).toHaveClass('border-surface');
+    expect(pill).toHaveClass('bg-surface-glass');
   });
 });

@@ -23,6 +23,7 @@ export default function ProfileImage({
   className = '',
   onSettled
 }: ProfileImageProps): React.JSX.Element {
+  const figureRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const mountedRef = useRef(false);
   const settledRef = useRef(false);
@@ -112,9 +113,48 @@ export default function ProfileImage({
     };
   }, [src, verifyUsableImage]);
 
+  useEffect(() => {
+    const portrait = figureRef.current;
+    const hero = portrait?.closest('.portfolio-hero');
+    if (!portrait || !hero || typeof window.matchMedia !== 'function') return;
+
+    const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+
+    const reset = () => {
+      window.cancelAnimationFrame(frame);
+      portrait.style.removeProperty('--portrait-x');
+      portrait.style.removeProperty('--portrait-y');
+    };
+
+    const move = (event: Event) => {
+      const pointer = event as PointerEvent;
+      if (!motion.matches || pointer.pointerType !== 'mouse') return;
+
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const bounds = hero.getBoundingClientRect();
+        const x = (pointer.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (pointer.clientY - bounds.top) / bounds.height - 0.5;
+        portrait.style.setProperty('--portrait-x', x.toFixed(3));
+        portrait.style.setProperty('--portrait-y', y.toFixed(3));
+      });
+    };
+
+    hero.addEventListener('pointermove', move);
+    hero.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+    return () => {
+      reset();
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', reset);
+      motion.removeEventListener('change', reset);
+    };
+  }, []);
+
   return (
-    <figure className={['flex justify-center', className].filter(Boolean).join(' ')}>
-      <div className="h-full max-h-full w-full max-w-full shrink-0 cursor-default overflow-hidden bg-surface-muted transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:scale-[1.02]">
+    <figure ref={figureRef} className={['flex justify-center', className].filter(Boolean).join(' ')}>
+      <div className="h-full max-h-full w-full max-w-full shrink-0 overflow-hidden bg-surface-muted">
         {showFallback ? (
           <span
             role="img"

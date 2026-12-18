@@ -92,7 +92,7 @@ describe('startHostedChat', () => {
   it.each([
     ['Where has John worked?', "John has held roles at Pharmacy & Acute Care University and Wind's Gate Philippines and does freelance client work through Upwork."],
     ['Which projects show mobile development experience?', 'HEALTH demonstrates mobile development with React Native and Expo, including offline care records stored on-device.'],
-    ['What is PriceCraft?', 'PriceCraft is a live, offline-capable pricing app that helps small food businesses turn ingredient, labor, and overhead costs into selling prices.'],
+    ['What is CamNook?', 'John founded CamNook, a camera rental service for the Canon EOS R50 in Metro Cebu. He built the platform for checking dates, requesting a hold, and uploading a downpayment receipt for approval.'],
     ['Has Rent N Roll launched, and how many customers does it have?', 'Rent N Roll is pre-launch; customer numbers and adoption have not been verified.'],
     [" WHERE HAS JOHN WORKED?! ", "John has held roles at Pharmacy & Acute Care University and Wind's Gate Philippines and does freelance client work through Upwork."]
   ])('returns a concise, grounded answer to %s after an overview', async (content, answer) => {
@@ -112,7 +112,7 @@ describe('startHostedChat', () => {
   });
 
   it.each([
-    'What technologies does PriceCraft use?',
+    'What technologies does CamNook use?',
     'How does HEALTH handle emergencies?',
     'Tell me about John and where he worked.',
     'What payments does Rent N Roll support?'

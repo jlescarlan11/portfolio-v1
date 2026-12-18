@@ -23,7 +23,7 @@ describe('education and overview answers', () => {
     expect(answer!.trim().split(/\s+/).length).toBeLessThanOrEqual(80);
     expect(answer).toContain('mathematics');
     expect(answer).toContain('University of the Philippines Cebu');
-    expect(answer).toContain('**Selected projects:** PriceCraft and HEALTH');
+    expect(answer).toContain('**Selected projects:** CamNook and HEALTH');
     expect(answer!.split('\n').at(-1)).toBe('Reach him at jlescarlan11@gmail.com or [LinkedIn](https://www.linkedin.com/in/john-lester-escarlan/)');
   });
 

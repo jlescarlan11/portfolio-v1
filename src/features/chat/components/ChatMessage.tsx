@@ -26,7 +26,6 @@ const markdownComponents: Components = {
     ) : null,
 };
 
-const THINKING_DELAYS = [0, 150, 300];
 
 interface ChatMessageProps {
   role: 'user' | 'assistant';
@@ -49,12 +48,7 @@ export const ChatMessage = memo(function ChatMessage({ role, content, isThinking
         isUser ? 'rounded-xl border border-surface bg-surface-tint px-3 py-2 font-sans text-base text-foreground' : 'pt-0.5 text-muted-foreground'
       }`}>
         {isThinking ? (
-          <span className="flex items-center gap-2" aria-label="Thinking">
-            <span className="font-sans text-base uppercase tracking-[0.12em] text-subtle-foreground animate-pulse">thinking</span>
-            {THINKING_DELAYS.map((delay, i) => (
-              <span key={i} className="h-1 w-1 animate-pulse rounded-full bg-current opacity-30" style={{ animationDelay: `${delay}ms` }} />
-            ))}
-          </span>
+          <span className="text-subtle-foreground" role="status" aria-label="Thinking">thinking</span>
         ) : isUser ? (
           content
         ) : (

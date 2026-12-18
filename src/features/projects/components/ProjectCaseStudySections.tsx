@@ -123,13 +123,15 @@ export function ProjectEvidenceLinks({
                 <span aria-hidden="true" className="ml-1 opacity-50">↗</span>
                 <NewTabNotice />
               </Typography>
-              <Typography
-                variant="body-sm"
-                as="span"
-                className="mt-2 leading-relaxed text-muted-foreground group-hover:text-foreground"
-              >
-                {item.description}
-              </Typography>
+              {item.description && (
+                <Typography
+                  variant="body-sm"
+                  as="span"
+                  className="mt-2 leading-relaxed text-muted-foreground group-hover:text-foreground"
+                >
+                  {item.description}
+                </Typography>
+              )}
             </a>
           </li>
         ))}

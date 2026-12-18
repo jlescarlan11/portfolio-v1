@@ -1,9 +1,9 @@
 import type { ProjectRecord, ProjectsSectionContent } from './types';
-import { healthHackathonResult } from './stories.ts';
+import { healthHackathonResult, projectStories } from './stories.ts';
 
 export const projectsSectionContent: ProjectsSectionContent = {
   eyebrow: 'Selected Work',
-  title: 'A pharmacy learning platform, rental marketplace, civic health app, pricing tool, automata workspace, and job-search pipeline.',
+  title: 'A pharmacy learning platform, rental marketplace, civic health app, camera rental platform, automata workspace, and job-search pipeline.',
   intro:
     'Read the story behind each user problem: what I owned, the decisions I made, and the proof available from the work.',
   ctaLabel: 'Read the story',
@@ -49,7 +49,7 @@ export const projects: ProjectRecord[] = [
         status: 'Pre-launch',
         ownership: [
           'I built the listing, booking, identity verification, and digital contract flows, including how renters and owners confirm handoff and return.',
-          'I also rebuilt the database calls that those steps depend on.'
+          'I added type checks to 24 database queries so mismatched fields could be caught during development.'
         ]
       },
       problem: {
@@ -85,20 +85,21 @@ export const projects: ProjectRecord[] = [
           'I haven’t verified the flow with real rentals or live payments.'
         ]
       },
+      outcomeSummary: 'I built the rental flow from browsing through return. It’s still pre-launch, and I haven’t tested it with real rentals or live payments.',
       impact: [
         {
           kind: 'implementation',
           value: '24 queries',
-          label: 'Safer database changes',
+          label: 'Database errors caught earlier',
           context:
-            'The generated types let TypeScript catch mismatched database fields while I’m editing the application.'
+            'I added type checks to 24 queries that previously lacked them.'
         },
         {
           kind: 'product',
-          value: 'Full lifecycle',
-          label: 'One booking, end to end',
+          value: 'End-to-end booking',
+          label: 'A complete rental flow',
           context:
-            'The build covers the rental from discovery to return.'
+            'The pre-launch build connects browsing, booking, payment, pickup, and return.'
         }
       ],
       decisions: [
@@ -133,8 +134,6 @@ export const projects: ProjectRecord[] = [
           src: '/project/rent-n-roll.jpg',
           alt:
             'Rent N Roll browse page showing DSLR, mirrorless, camcorder, and action-camera categories.',
-          caption:
-            'Renters can start by choosing a camera category.',
           sourceLabel: 'Live product'
         },
         {
@@ -158,10 +157,9 @@ export const projects: ProjectRecord[] = [
       capabilities: ['Mobile App'],
       homepageRank: 2,
       thumbnail: {
-        src: '/project/health-safety-check.png',
-        alt:
-          'HEALTH mobile safety check directing residents to emergency help before assisted triage.',
-        fit: 'cover',
+        src: '/project/health-cover.png',
+        alt: 'HEALTH cover with a person, location pin, and medical cross.',
+        fit: 'contain',
         objectPosition: 'center'
       }
     },
@@ -175,8 +173,7 @@ export const projects: ProjectRecord[] = [
       announcementUrl: 'https://www.facebook.com/photo/?fbid=122119673397051230&set=pcb.122119673733051230'
     },
     caseStudy: {
-      summary:
-        'I led the team building a health navigation prototype for Naga City residents. I designed the symptom flow to check for emergencies before calling Gemini.',
+      summary: projectStories.health.preview,
       evidence: [
         {
           kind: 'public-repository',
@@ -196,7 +193,7 @@ export const projects: ProjectRecord[] = [
         status: 'Hackathon semi-finalist; repository archived',
         ownership: [
           'I led the team across symptom assessment, nearby facility search, medication records, and YAKAP enrollment guidance.',
-          'I designed how the mobile app exchanged records with the backend and what it could keep on the device.'
+          'I designed the emergency checks that run before Gemini and decided which records the app could store offline.'
         ]
       },
       problem: {
@@ -233,6 +230,7 @@ export const projects: ProjectRecord[] = [
           'We didn’t measure clinical effectiveness or resident adoption.'
         ]
       },
+      outcomeSummary: 'The prototype checks for emergencies first and keeps selected health records available offline.',
       impact: [
         {
           kind: 'product',
@@ -245,9 +243,9 @@ export const projects: ProjectRecord[] = [
         {
           kind: 'product',
           value: 'Offline records',
-          label: 'Care data kept on-device',
+          label: 'Care records available offline',
           context:
-            'The prototype kept selected records readable even with no connection.'
+            'The prototype saved selected assessments, medication records, and facility details on the device.'
         }
       ],
       decisions: [
@@ -281,170 +279,118 @@ export const projects: ProjectRecord[] = [
           src: '/project/health-safety-check.png',
           alt:
             'HEALTH safety check warning residents to contact emergency services when someone is in immediate danger.',
-          caption:
-            'The first screen asks about immediate danger and tells residents when to contact emergency services.',
           sourceLabel: 'Public repository'
         }
       ]
     }
   },
   {
-    slug: 'pricecraft',
-    title: 'PriceCraft',
-    category: 'Pricing PWA / Small Business',
+    slug: 'camnook',
+    title: 'CamNook',
+    category: 'Camera Rental / Booking and Operations',
     listing: {
-      capabilities: ['Web Development', 'PWA'],
+      capabilities: ['Web Development', 'Booking and Payments'],
       homepageRank: 1,
       thumbnail: {
-        src: '/project/pricecraft-results.png',
-        alt:
-          'PriceCraft pricing results with recommended price, break-even price, margin, and cost breakdown.',
+        src: '/project/camnook-canon-eos-r50.jpg',
+        alt: 'Canon EOS R50 camera with its kit lens and flip-out screen.',
         fit: 'cover',
         objectPosition: 'center'
       }
     },
     description:
-      'An offline-capable pricing PWA for small food businesses. It calculates break-even and selling prices, shares recipe costs across variants, and updates ingredient prices from reviewed receipt scans.',
-    logo: '/project/pricecraft.svg',
-    technologies: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Tesseract.js', 'Vitest', 'Vite PWA'],
-    completedAt: '2026-05',
+      'I founded CamNook, a Canon EOS R50 camera rental service in Metro Cebu, and built its booking, receipt review, and deposit workflows.',
+    logo: '',
+    technologies: ['TypeScript', 'Next.js', 'Supabase', 'PostgreSQL', 'Resend'],
+    completedAt: '2026-10',
     links: {
-      githubUrl: 'https://github.com/jlescarlan11/pricecraft',
-      liveUrl: 'https://pricecraft.netlify.app/'
+      liveUrl: 'https://camnook.shop'
     },
     caseStudy: {
-      summary:
-        'I built PriceCraft so small food businesses can turn ingredient, labor, and overhead costs into a selling price. The calculator works offline, and guests can bring their saved work into an account later.',
+      summary: projectStories.camnook.preview,
       evidence: [
         {
           kind: 'live-product',
-          linkLabel: 'Try the calculator',
-          description: 'Enter recipe costs and compare prices without signing in.'
-        },
-        {
-          kind: 'public-repository',
-          linkLabel: 'View source',
-          description: 'See the pricing logic, guest-data migration, and tests.'
+          linkLabel: 'Visit CamNook'
         }
       ],
       roleScope: {
-        role: 'Full-Stack Engineer',
-        team: 'Solo project',
-        status: 'Live',
+        role: 'Founder',
+        status: 'Public site',
         ownership: [
-          'I built the price and break-even calculations, then added support for variants that share a base recipe.',
-          'I also built the ingredient catalog and the receipt review step that feeds it.'
+          'I built the booking checklist for holds and downpayments, plus tools for the operator to review receipts, arrange pickups and returns, and refund deposits.',
+          'I added checks to prevent overlapping bookings and set up email reminders.'
         ]
       },
       problem: {
-        audience:
-          'Small food businesses that need to price products repeatedly as ingredient costs change.',
+        audience: 'People renting a camera in Metro Cebu and the operator coordinating each rental.',
         challenge:
-          'When several products share a base recipe, copying ingredient costs between spreadsheets makes price changes easy to miss.',
+          'A single kit can only go out once on any given date. Renters need to know which dates are available, what they owe, and when to collect and return the kit.',
         stakes:
-          'One missed cost can make real margins look higher than they are. A quick price check also needs to work without an account.',
+          'An overlapping reservation can leave a renter without a camera. Missing payment or return records can delay a deposit refund.',
         constraints: [
-          'The calculator must remain useful before sign-in and during connectivity loss.',
-          'Related product variants need one source for shared recipe costs.',
-          'Noisy receipt OCR output cannot be trusted to update ingredient costs without user review.'
+          'The calendar has to account for holds, bookings, and pickup and return hours.',
+          'The operator reviews the downpayment receipt and approves the request before the booking is reserved.'
         ]
       },
       solution: {
         summary:
-          'I wanted someone to update an ingredient price once and see what it did to the products that use it.',
+          'I built a booking checklist that guides renters from a hold request to a 50% downpayment and receipt review. The same rental record tracks the remaining rent and refundable security deposit at pickup, then the inspection and refund at return.',
         workflow: [
-          'The business records ingredients, labor, overhead, and shared recipe costs, then compares markup and profit-margin prices with break-even and profit figures.',
-          'Product variants reuse one base recipe and add only the costs that differ.',
-          'Receipt OCR proposes ingredient names, quantities, units, and prices; the user edits and confirms them before the ingredient catalog or price history changes.',
-          'Guest data works offline, can move into an account after sign-in, and can synchronize through Supabase with Row-Level Security; JSON import and export provide a portable backup.'
+          'The renter checks available dates and requests a hold through the booking checklist.',
+          'Once the hold starts, the renter pays a 50% downpayment and uploads the receipt by the deadline. The operator verifies payment and approves the reservation.',
+          'At pickup, the renter shows ID and pays the remaining rent and a refundable security deposit. The operator inspects the kit at return and issues the deposit refund if everything is clear.'
         ]
       },
       learnings: {
         lessons: [
-          'I learned to give people the quickest way to check a suggestion before it affects their prices.'
+          'I made the quote and hold separate steps so renters could compare dates without blocking the kit for everyone else.'
         ],
         improvements: [
-          'I’d test more receipt layouts and make it easier to review several suggested price changes together.'
+          'I’d test how easily renters can recover when a hold expires during payment.'
         ],
         unvalidated: [
-          'I haven’t measured how much time the tool saves or whether it improves margins.'
+          'I haven’t measured how much time the workflow saves the operator.'
         ]
       },
+      outcomeSummary: 'The operator can handle bookings, payments, and returns in one place.',
       impact: [
         {
-          kind: 'product',
-          value: '2 strategies',
-          label: 'Two ways to set a price',
-          context:
-            'The results compare markup and target profit margin, alongside break-even price, profit per unit, and batch profit.'
-        },
-        {
-          kind: 'product',
-          value: 'Offline-capable',
-          label: 'Works before sign-in',
-          context:
-            'Businesses can keep a local copy or use account sync when they need it.'
-        },
-        {
           kind: 'implementation',
-          value: '300+ tests',
-          label: 'Pricing changes checked',
-          context:
-            'More than 300 unit and integration tests cover pricing, saved data, guest migration, catalog changes, and the interface.'
+          value: 'Time-limited holds',
+          label: 'Protection against double-booking',
+          context: 'PostgreSQL protects active holds and reservations, including when renters reschedule.'
         },
         {
           kind: 'product',
-          value: 'Receipt to catalog',
-          label: 'Cost capture',
-          context:
-            'Confirmed receipt lines can become new catalog ingredients or update price history.'
+          value: 'One rental record',
+          label: 'One record per rental',
+          context: 'The operator can check verified payments, return inspections, and deposit refunds in one place.'
         }
       ],
       decisions: [
         {
-          title: 'Share one base recipe across variants',
-          constraint:
-            'A base recipe can contribute a different share of its cost to each variant.',
-          decision:
-            'I made the base recipe reusable and added the costs that differ for each product variant.',
-          rationale:
-            'Each variant’s margin stays visible when an ingredient price changes.'
+          title: 'Reserve availability in PostgreSQL',
+          constraint: 'Two people can request the same dates before either sees the other’s hold.',
+          decision: 'I used transaction locks to check availability and write exclusive holds and reschedules.',
+          rationale: 'The database can resolve competing requests against the latest rental state.'
         },
         {
-          title: 'Treat receipt OCR as a draft',
-          constraint:
-            'Receipt OCR can misread a number or attach a price to the wrong item.',
-          decision:
-            'I turned extracted lines into suggestions the user can correct before saving anything to the catalog.',
-          rationale:
-            'A misread receipt can’t quietly change a selling price.',
-          tradeoff:
-            'The review step shows the suggested name, quantity, unit, and price together.'
-        },
-        {
-          title: 'Let the calculator work before sign-in',
-          constraint:
-            'People needed to keep working if the connection dropped or they didn’t have an account.',
-          decision:
-            'I saved guest changes on the device and added optional Supabase sync, including migration when a guest signs in.',
-          rationale:
-            'Signing in lets people pick up the work they already started.'
+          title: 'Verify funds before updating the ledger',
+          constraint: 'An uploaded receipt still needs review.',
+          decision: 'I separated private receipt uploads from verified ledger entries and recorded corrections and refunds explicitly.',
+          rationale: 'The operator can trace how each verified payment was applied to rent or the security deposit.'
         }
       ],
       highlights: [
-        'Calculates ingredient, labor, and overhead costs using both markup and profit-margin pricing strategies.',
-        'Allocates shared recipe costs across product variants and compares resulting margins.',
-        'Captures receipts, extracts candidate items, and requires user confirmation before updating the ingredient catalog and price history.',
-        'Supports installable PWA use, offline changes, authenticated cloud synchronization, account migration, and portable backups.'
+        'Built time-limited booking holds, receipt review, and pickup and return workflows.',
+        'Added scheduled reminders and retryable email delivery through Resend.'
       ],
       visuals: [
         {
           kind: 'hero',
-          src: '/project/pricecraft-results.png',
-          alt:
-            'PriceCraft results screen for chocolate chip cookies showing recommended price, break-even price, margin, profit, and cost breakdown.',
-          caption:
-            'A cookie recipe’s results show the suggested price, break-even point, margins, and costs side by side.',
+          src: '/project/camnook-canon-eos-r50.jpg',
+          alt: 'Canon EOS R50 camera with its kit lens and flip-out screen.',
           sourceLabel: 'Live product'
         }
       ]
@@ -531,20 +477,21 @@ export const projects: ProjectRecord[] = [
           'I haven’t tested the redesign in a classroom study.'
         ]
       },
+      outcomeSummary: 'Students can edit an expression, run an example, and follow what happens on the graph in the same workspace.',
       impact: [
         {
           kind: 'product',
           value: 'Full canvas',
-          label: 'Graph stays primary',
+          label: 'More room for the graph',
           context:
-            'Students can open the expression drawer or run the simulator without leaving the graph.'
+            'Students can edit expressions and run simulations while keeping the graph in view.'
         },
         {
           kind: 'implementation',
           value: '4 routes',
-          label: 'One coherent system',
+          label: 'Guidance alongside the workspace',
           context:
-            'The project includes the workspace, a fullscreen graph, a guide, and a redirect from the old About page.'
+            'The redesign spans four routes, including a full-screen graph, a guide, and a redirect from the old About page.'
         }
       ],
       decisions: [
@@ -625,7 +572,8 @@ export const projects: ProjectRecord[] = [
         status: 'Validated; disabled by default',
         ownership: [
           'I split the work into seven n8n workflows, from finding roles and sending Slack alerts to archiving outcomes and producing recommendations.',
-          'I defined an 89-field job record and wrote a migration that could add fields to the Google Sheet without replacing existing rows.'
+          'I defined an 89-field job record and wrote a migration that could add fields to the Google Sheet without replacing existing rows.',
+          'I tested how the workflow handles duplicate listings, expired claims, and overlapping reviews.'
         ]
       },
       problem: {
@@ -662,34 +610,35 @@ export const projects: ProjectRecord[] = [
           'I haven’t measured how the pipeline performs with live services or whether it improves application outcomes.'
         ]
       },
+      outcomeSummary: 'The workflow gathers job listings and prepares drafts for me to review and submit myself. I tested it in simulation with live services turned off.',
       impact: [
         {
           kind: 'product',
           value: '7 workflows',
-          label: 'Jobs split by responsibility',
+          label: 'Steps can run independently',
           context:
-            'The workflow exports include their own schedules, so discovery and later steps can run independently.'
+            'Seven workflows have separate schedules, from discovery through archiving.'
         },
         {
           kind: 'product',
           value: '22 queries',
-          label: 'Repeatable search coverage',
+          label: 'Search choices are documented',
           context:
-            'The search catalog has 22 queries, with a record of why each was included.'
+            'The catalog explains why each of its 22 queries was included.'
         },
         {
           kind: 'implementation',
           value: '147 tests',
-          label: 'Checked without live actions',
+          label: 'Full run tested in simulation',
           context:
-            'I ran 147 deterministic tests without live integrations, including a simulated run from discovery through archive.'
+            'I ran 147 deterministic tests with live integrations disabled, including a simulation from discovery through archiving.'
         },
         {
           kind: 'product',
           value: 'Manual-only',
-          label: 'Candidate keeps control',
+          label: 'The candidate stays in control',
           context:
-            'The candidate still has to review and submit every application.'
+            'The candidate must review and submit every application.'
         }
       ],
       decisions: [
@@ -738,8 +687,6 @@ export const projects: ProjectRecord[] = [
           src: '/project/job-pipeline-workflows.png',
           alt:
             'Job Pipeline repository table listing seven workflow exports with their schedules and responsibilities.',
-          caption:
-            'The repository lists each workflow and its intended schedule.',
           sourceLabel: 'Public repository'
         }
       ]
@@ -770,8 +717,7 @@ export const projects: ProjectRecord[] = [
       liveUrl: 'https://pharmacyacute.com'
     },
     caseStudy: {
-      summary:
-        'At Pharmacy & Acute Care University, I fixed a bug that let course progress go past 100%. I also prevented duplicate certificate records and gave the team a way to undo a content release.',
+      summary: projectStories.pacu.preview,
       evidence: [
         {
           kind: 'live-product',
@@ -786,14 +732,15 @@ export const projects: ProjectRecord[] = [
         status: 'Live client platform; contract completed',
         duration: 'February–August 2026',
         ownership: [
-          'I worked with the PACU product team on study tools and subscription access for learners, plus the WordPress and Airtable workflows the team used to manage the site.'
+          'I worked with the PACU team on study tools, subscription access, and the WordPress and Airtable workflows they used to manage the site.',
+          'I prevented duplicate certificate records and verified the changes with 51 tests, including access checks.'
         ]
       },
       problem: {
         audience:
           'Pharmacy professionals who need one place to discover courses, stay current with clinical literature, and prepare for board certification.',
         challenge:
-          'Learners could miss required readings or see the wrong status in FastTrack.',
+          'Course progress could go past 100%, and learners could miss required readings or see the wrong status in FastTrack.',
         stakes:
           'That made it hard to tell what they still needed to finish.',
         constraints: [
@@ -823,24 +770,25 @@ export const projects: ProjectRecord[] = [
           'Measuring the effect on course completion would take a follow-up with learner data.'
         ]
       },
+      outcomeSummary: 'I brought repeated backend checks into one place and gave the team a way to undo content updates.',
       impact: [
         {
           kind: 'implementation',
           value: '5 code paths',
-          label: 'Shared completion check',
-          context: 'I made five code paths use the same completion check.'
+          label: 'One rule for course completion',
+          context: 'Five code paths now use the same backend check.'
         },
         {
           kind: 'implementation',
           value: '51 passing tests',
-          label: 'Certificate records verified',
-          context: 'The certificate change passed 51 tests, including access checks.'
+          label: 'Certificate changes verified',
+          context: '51 tests passed, including checks on who can access certificate records.'
         },
         {
           kind: 'product',
           value: 'Release rollback',
-          label: 'Content recovery',
-          context: 'The team could roll back a content release using the snapshot.'
+          label: 'Course updates can be undone',
+          context: 'The team can restore the previous version from a saved snapshot.'
         }
       ],
       decisions: [
@@ -848,7 +796,8 @@ export const projects: ProjectRecord[] = [
           title: 'Keep one record per certificate achievement',
           constraint: 'A request to save an achievement could be sent more than once.',
           decision: 'I made the write safe to retry and added a database rule to prevent duplicate records. I also added support for filling in past achievements.',
-          rationale: 'The rule also applies if two requests arrive at the same time.'
+          rationale: 'The rule also applies if two requests arrive at the same time.',
+          validation: '51 tests passed, including checks on who can access certificate records.'
         },
         {
           title: 'Keep content linked through a release',
@@ -869,7 +818,6 @@ export const projects: ProjectRecord[] = [
           src: '/project/pacu-logo.png',
           alt:
             'Orange PACU wordmark for Pharmacy & Acute Care University with a medical caduceus integrated into the letter U.',
-          caption: 'The PACU wordmark.',
           sourceLabel: 'Live product'
         }
       ]

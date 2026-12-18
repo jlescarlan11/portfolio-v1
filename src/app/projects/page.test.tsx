@@ -49,7 +49,7 @@ describe('ProjectsPage', () => {
     const links = within(catalog).getAllByRole('link');
 
     expect(links.map(link => link.getAttribute('href'))).toEqual([
-      '/projects/pricecraft',
+      '/projects/camnook',
       '/projects/health',
       '/projects/pacu',
       '/projects/rent-n-roll',
@@ -60,7 +60,7 @@ describe('ProjectsPage', () => {
 
   it.each([
     ['PACU', 'Client contract'],
-    ['PriceCraft', 'Personal product'],
+    ['CamNook', 'Founder'],
     ['HEALTH', 'Health-track semifinalist'],
     ['Rent N Roll', 'Solo pre-launch marketplace'],
     ['Regex2NFA', 'Class project'],

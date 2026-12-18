@@ -33,11 +33,7 @@ function ProjectStatus({ title, status }: { title: string; status: string }) {
       aria-label={`${title}: ${status}`}
       className="absolute left-3 top-3 inline-flex items-center gap-1.5 border border-black/10 bg-white/90 px-2 py-1 text-black backdrop-blur-sm"
     >
-      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full motion-safe:animate-ping bg-black opacity-20" />
-        <span className="relative inline-flex h-1.5 w-1.5 bg-black/70" />
-      </span>
-      <span className="text-base font-normal uppercase tracking-[0.14em]">{status}</span>
+      <span className="text-sm font-medium">{status}</span>
     </span>
   );
 }
