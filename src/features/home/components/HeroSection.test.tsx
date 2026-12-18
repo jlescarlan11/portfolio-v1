@@ -61,7 +61,7 @@ describe('HeroSection', () => {
     const { container } = render(<HeroSection {...heroContent} />);
 
     expect(container.querySelector('#about')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'John Lester Escarlan' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Hi, I’m John.' })).toBeVisible();
     const healthLink = screen.getByRole('link', { name: /^HEALTH$/ });
     expect(healthLink).toHaveAttribute('href', 'https://www.facebook.com/share/1cYfj7dow8/');
     expect(healthLink).toHaveAttribute('target', '_blank');
