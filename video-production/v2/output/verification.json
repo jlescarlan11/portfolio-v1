@@ -1,0 +1,41 @@
+{
+  "file": "John-Lester-Escarlan-Portfolio-Launch-1080p60.mp4",
+  "sha256": "3c6fe8a276ae44fa14cfe8a0f1d68da1806537078d6284f72581cae25b50a2c5",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "declared_frames": 1800,
+  "decoded_frames": 1800,
+  "duration_seconds": 30.0,
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "decoded_audio_samples": 1440768,
+  "audio_peak_linear": 0.8810969591140747,
+  "loudness": {
+    "input_i": "-14.71",
+    "input_tp": "-1.07",
+    "input_lra": "1.70",
+    "input_thresh": "-24.84",
+    "output_i": "-15.07",
+    "output_tp": "-1.50",
+    "output_lra": "1.30",
+    "output_thresh": "-25.14",
+    "normalization_type": "dynamic",
+    "target_offset": "0.07"
+  },
+  "url_hold_seconds": 3.25,
+  "max_url_hold_codec_difference": 0.4332326054573059,
+  "minimum_bright_pixels_per_frame": 2604,
+  "scene_starts_seconds": [
+    0,
+    4,
+    8,
+    12.5,
+    17,
+    21,
+    26
+  ],
+  "beat_seconds": 0.5,
+  "font": "Poppins 400/500",
+  "original_music": true
+}

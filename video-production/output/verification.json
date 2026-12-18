@@ -1,0 +1,27 @@
+{
+  "file": "/Users/johnlesterescarlan/Personal Projects/portfolio-v1/video-production/output/John-Lester-Escarlan-Showreel-1080p.mp4",
+  "bytes": 13531157,
+  "duration_seconds": 30.0,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 60.0,
+  "frames": 1800,
+  "full_decode_exit_code": 0,
+  "audio_lufs": -13.94,
+  "audio_true_peak_dbtp": -0.35,
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "score_bpm": 128,
+  "bars": 16,
+  "scene_boundaries_seconds": [
+    3.75,
+    7.5,
+    11.25,
+    15,
+    18.75,
+    22.5,
+    26.25
+  ]
+}
