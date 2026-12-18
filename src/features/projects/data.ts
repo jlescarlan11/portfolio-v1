@@ -318,8 +318,9 @@ export const projects: ProjectRecord[] = [
         role: 'Founder',
         status: 'Public site',
         ownership: [
-          'Built the booking checklist for holds and downpayments, plus tools for the operator to review receipts, arrange pickups and returns, and refund deposits.',
-          'Added checks to prevent overlapping bookings and set up email reminders.'
+          'Built the booking checklist so renters can sign rental agreements online, hold their dates, and upload downpayment receipts. The owner can review receipts, manage pickups and returns, and refund deposits.',
+          'Added private messaging with photo attachments so renters and the owner can coordinate each rental.',
+          'Used PostgreSQL transaction locks to prevent overlapping bookings and set up scheduled email reminders.'
         ]
       },
       problem: {
@@ -335,9 +336,9 @@ export const projects: ProjectRecord[] = [
       },
       solution: {
         summary:
-          'Built a booking checklist that guides renters from a hold request to a 50% downpayment and receipt review. The same rental record tracks the remaining rent and refundable security deposit at pickup, then the inspection and refund at return.',
+          'Built a booking checklist that guides renters from signing the rental agreement to a 50% downpayment and receipt review. The same rental record tracks the remaining rent and refundable security deposit at pickup, then the inspection and refund at return.',
         workflow: [
-          'The renter checks available dates and requests a hold through the booking checklist.',
+          'The renter checks available dates and signs the rental agreement online to start a hold.',
           'Once the hold starts, the renter pays a 50% downpayment and uploads the receipt by the deadline. The operator verifies payment and approves the reservation.',
           'At pickup, the renter shows ID and pays the remaining rent and a refundable security deposit. The operator inspects the kit at return and issues the deposit refund if everything is clear.'
         ]

@@ -93,7 +93,8 @@ describe('ProjectPage', () => {
     const photo = screen.getByRole('img', { name: /Canon EOS R50 camera/ });
     expect(header.compareDocumentPosition(photo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const contribution = screen.getByRole('region', { name: 'Contribution' });
-    expect(within(contribution).getByText(/booking checklist for holds and downpayments/)).toBeVisible();
+    expect(within(contribution).getByText(/sign rental agreements online/)).toBeVisible();
+    expect(within(contribution).getByText(/private messaging with photo attachments/)).toBeVisible();
   });
 
   it('shows the HEALTH team’s semifinalist result before the screenshot', async () => {
